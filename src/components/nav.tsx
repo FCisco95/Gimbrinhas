@@ -52,7 +52,7 @@ export function Nav({ org, reviewCount }: { org: string; reviewCount: number }) 
 
       <nav aria-label="Atalhos" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 items-end border-t border-rule bg-paper pb-[env(safe-area-inset-bottom)] lg:hidden">
         {[...LINKS.slice(0, 2), null, ...LINKS.slice(2, 4)].map((l) => l ? (
-          <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined} className={cn("relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium", active(l.href) ? "text-carbon" : "text-ink-2")}>
+          <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined} className={cn("relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.6875rem] font-medium tracking-tight", active(l.href) ? "text-carbon" : "text-ink-2")}>
             <l.icon size={21} aria-hidden />{l.label}<span className="absolute right-2 top-1">{badge(l.href)}</span>
           </Link>
         ) : (

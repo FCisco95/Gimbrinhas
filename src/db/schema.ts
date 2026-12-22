@@ -158,6 +158,8 @@ export const recurringExpenses = pgTable("recurring_expenses", {
   /** Data da próxima despesa a gerar. */
   nextDate: date("next_date", { mode: "string" }).notNull(),
   active: boolean("active").notNull().default(true),
+  /** Débito direto: a despesa nasce paga no próprio dia. */
+  autoPaid: boolean("auto_paid").notNull().default(false),
 }, (t) => [
   unique("recurring_org_id_uq").on(t.orgId, t.id),
   foreignKey({ columns: [t.orgId, t.supplierId], foreignColumns: [suppliers.orgId, suppliers.id], name: "recurring_supplier_fk" }),

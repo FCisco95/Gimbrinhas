@@ -106,6 +106,14 @@ describe("preços", () => {
   });
 });
 
+it("débito direto nasce pago", async () => {
+  await make();
+  const sup = (await s.inA((tx) => tx.select().from(suppliers)))[0].id;
+  await s.inA((tx) => tx.insert(recurringExpenses).values({ orgId: s.a, supplierId: sup, description: "Luz", netCents: 100, vatCents: 23, frequency: "monthly", dayOfMonth: 1, nextDate: "2026-12-01", autoPaid: true }));
+  await s.inA((tx) => generateRecurring(tx, s.a, "2026-12-02"));
+  expect((await s.inA((tx) => totals(tx, period))).owed_cents).toBe(1272);
+});
+
 it("recorrentes: gera os meses em falta uma só vez, respeitando meses curtos", async () => {
   await make();
   const n = await s.inA(async (tx) => {

@@ -116,7 +116,7 @@ async function seedDemo(db: Db, orgId: string) {
 
     const start = `${addMonths(today, -2).slice(0, 7)}-01`;
     await tx.insert(recurringExpenses).values([
-      { orgId, supplierId: sup.get("renda")!.id, categoryId: cats.get("Rendas e espaço"), locationId: loc.id, description: "Renda do espaço", netCents: 95_000, vatCents: 0, frequency: "monthly", dayOfMonth: 1, nextDate: start },
+      { orgId, supplierId: sup.get("renda")!.id, categoryId: cats.get("Rendas e espaço"), locationId: loc.id, description: "Renda do espaço", netCents: 95_000, vatCents: 0, frequency: "monthly", dayOfMonth: 1, nextDate: start, autoPaid: true },
     ]);
   });
 }

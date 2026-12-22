@@ -1,0 +1,1 @@
+ALTER TABLE "recurring_expenses" ADD COLUMN "auto_paid" boolean DEFAULT false NOT NULL;

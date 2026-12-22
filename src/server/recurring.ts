@@ -1,6 +1,6 @@
 import { and, eq, lte } from "drizzle-orm";
 import type { Tx } from "@/db/client";
-import { invoices, recurringExpenses } from "@/db/schema";
+import { invoices, payments, recurringExpenses } from "@/db/schema";
 import { addMonths } from "@/domain/dates";
 
 const MONTHS = { monthly: 1, quarterly: 3, yearly: 12 } as const;
@@ -20,6 +20,8 @@ export async function generateRecurring(tx: Tx, orgId: string, today: string): P
         docType: "DR", number: r.description, issueDate: next, dueDate: next, netCents: r.netCents, vatCents: r.vatCents,
         totalCents: r.netCents + r.vatCents, status: "confirmed", confirmedAt: new Date(), source: "recurring",
       }).onConflictDoNothing().returning({ id: invoices.id });
+      if (rows.length && r.autoPaid)
+        await tx.insert(payments).values({ orgId, invoiceId: rows[0].id, amountCents: r.netCents + r.vatCents, paidOn: next, method: "direct_debit" });
       created += rows.length;
       next = addMonths(next, MONTHS[r.frequency], r.dayOfMonth);
     }
