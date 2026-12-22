@@ -74,7 +74,7 @@ export default async function Page() {
                 </li>
               ))}
             </ul>
-            {d.review.length > 3 && <Link href="/faturas?estado=review" className="inline-flex min-h-11 items-center font-bold underline">Ver todas</Link>}
+            {d.review.length > 3 && <Link href="/faturas?estado=por-rever" className="inline-flex min-h-11 items-center font-bold underline">Ver todas</Link>}
           </section>
         )}
 

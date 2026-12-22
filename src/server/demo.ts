@@ -97,7 +97,7 @@ async function seedDemo(db: Db, orgId: string) {
     }
     const lastOf = (key: SupplierKey) => invs.filter((i) => i.supplierId === sup.get(key)!.id).at(-1)!;
     // Nota de crédito: polvo devolvido, abate à última fatura do peixe.
-    push("peixe", addDays(today, -2), "NC 2026/14", { docType: "NC", creditedInvoiceId: lastOf("peixe").id, netCents: 2980, vatCents: 179, totalCents: 3159, dueDate: null });
+    push("peixe", addDays(today, -2), "NC 2026/14", { docType: "NC", creditedInvoiceId: lastOf("peixe").id, netCents: 4470, vatCents: 268, totalCents: 4738, dueDate: null });
     for (const m of [2, 1]) {
       const date = addDays(addMonths(today, -m), -3);
       const e = push("energia", date, `FT E/${8800 - m}`, { netCents: 31_240 + m * 1900, vatCents: 7185 + m * 437, totalCents: 38_425 + m * 2337 });
