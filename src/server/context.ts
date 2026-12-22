@@ -13,6 +13,7 @@ export type Ctx = { orgId: string; userId: string | null; demo: boolean; db: Db 
 
 /** Quem está a pedir e em que organização. Sem sessão válida, segue para /entrar. */
 export const getCtx = cache(async (): Promise<Ctx> => {
+  const requestHeaders = await headers(); // primeiro: durante a build pára aqui, sem abrir a base de dados
   const db = await getDb();
   if (isDemo()) {
     const visitor = (await cookies()).get(DEMO_COOKIE)?.value;
@@ -20,7 +21,7 @@ export const getCtx = cache(async (): Promise<Ctx> => {
     await ensureDemoOrg(db, visitor);
     return { orgId: visitor, userId: null, demo: true, db };
   }
-  const session = await (await getAuth()).api.getSession({ headers: await headers() });
+  const session = await (await getAuth()).api.getSession({ headers: requestHeaders });
   if (!session) redirect("/entrar");
   const [m] = await db.select().from(memberships).where(eq(memberships.userId, session.user.id)).limit(1);
   if (!m) redirect("/entrar?erro=sem-organizacao");
