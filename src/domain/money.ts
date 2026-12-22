@@ -1,10 +1,10 @@
 const eur = new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR", useGrouping: "always" });
-const eur4 = new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 4, useGrouping: "always" });
+const eur3 = new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 3, useGrouping: "always" });
 const pct = new Intl.NumberFormat("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" });
 
 export const formatEuro = (cents: number) => eur.format(cents / 100);
-/** Preço unitário, em euros, com até 4 casas decimais. */
-export const formatUnitPrice = (euros: number) => eur4.format(euros);
+/** Preço unitário: ao cêntimo a partir de 1 €; abaixo disso 3 casas, onde a diferença conta. */
+export const formatUnitPrice = (euros: number) => (Math.abs(euros) >= 1 ? eur : eur3).format(euros);
 /** Variação em %, com sinal: "+4,2%". */
 export const formatPct = (value: number) => `${pct.format(value)}%`;
 

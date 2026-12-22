@@ -14,7 +14,10 @@ export async function act<T>(fn: (tx: Tx, ctx: Ctx) => Promise<T>): Promise<Acti
     unstable_rethrow(e);
     if (e instanceof UserError) return { ok: false, error: e.message };
     if (e instanceof ZodError) return { ok: false, error: e.issues[0]?.message ?? "Há um campo por corrigir." };
-    console.error(e);
+    // Só o tipo e o código: a mensagem do Drizzle traz os parâmetros, que são dados do restaurante.
+    const cause = e instanceof Error ? (e.cause as { code?: string; constraint?: string } | undefined) : undefined;
+    console.error("ação falhou:", e instanceof Error ? e.name : "erro", cause?.code ?? "", cause?.constraint ?? "");
+    if (process.env.NODE_ENV === "development") console.error(e);
     return { ok: false, error: "Não foi possível guardar. Tenta outra vez." };
   }
 }

@@ -51,9 +51,9 @@ export default async function Page() {
   );
 
   return (
-    <div className="max-w-2xl">
+    <>
       <PageHeader title="Hoje">{formatDate(today)}</PageHeader>
-      <div className="space-y-6">
+      <div className="grid items-start gap-6 lg:grid-cols-2 lg:*:col-start-1">
         {calm && (
           <p role="status" className="rounded-md bg-ok-soft px-4 py-3 font-semibold text-ok">
             Está tudo em dia: nada por rever, nada vencido e nenhum preço subiu nos últimos 14 dias.
@@ -102,7 +102,7 @@ export default async function Page() {
           </Sheet>
         )}
 
-        <Sheet className="p-4 sm:p-6" aria-labelledby="pagar">
+        <Sheet className="p-4 sm:p-6 lg:col-start-2! lg:row-span-3 lg:row-start-1" aria-labelledby="pagar">
           <h2 id="pagar" className="text-xl font-bold">A pagar</h2>
           {!overdue.length && !soon.length && <p className="mt-1 text-ink-2">Nada vencido nem a vencer nos próximos 7 dias.</p>}
           {overdue.length > 0 && <Bills title="Vencido" list={overdue} today={today} alert />}
@@ -128,7 +128,7 @@ export default async function Page() {
           <Link href="/definicoes" className="mt-2 inline-flex min-h-11 items-center font-semibold text-carbon">Mudar orçamentos</Link>
         </Sheet>
       </div>
-    </div>
+    </>
   );
 }
 
