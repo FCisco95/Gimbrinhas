@@ -10,7 +10,15 @@ export async function GET(request: Request) {
   const q = query.safeParse(Object.fromEntries(new URL(request.url).searchParams));
   if (!q.success) return new Response("Período inválido. Volta a Contabilista e escolhe as datas.", { status: 400 });
   const zip = await run((tx) => buildExport(tx, q.data.de, q.data.ate));
-  return new Response(zip as Uint8Array<ArrayBuffer>, {
+  // Aos bocados: há alojamentos que limitam respostas inteiras a poucos MB, mas não as contínuas.
+  let at = 0;
+  const body = new ReadableStream<Uint8Array>({
+    pull(c) {
+      if (at >= zip.length) return c.close();
+      c.enqueue(zip.subarray(at, (at += 262_144)));
+    },
+  });
+  return new Response(body, {
     headers: {
       "Content-Type": "application/zip",
       "Content-Disposition": `attachment; filename="comanda_${q.data.de}_${q.data.ate}.zip"`,

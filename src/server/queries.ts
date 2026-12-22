@@ -19,10 +19,12 @@ export type InvoiceRow = {
 const invoiceBase = sql`
   select i.id, i.supplier_id, s.name as supplier, i.category_id, c.name as category, i.doc_type, i.number,
          i.issue_date::text as issue_date, i.due_date::text as due_date, i.total_cents, i.status, i.source, i.document_id, i.created_at::text as created_at,
-         case when i.status <> 'confirmed' or i.doc_type = 'NC' then 0 else greatest(0, i.total_cents
-           - coalesce((select sum(p.amount_cents) from payments p where p.invoice_id = i.id), 0)
-           - coalesce((select sum(n.total_cents) from invoices n where n.credited_invoice_id = i.id and n.status = 'confirmed'), 0)) end::int as outstanding_cents
-  from invoices i left join suppliers s on s.id = i.supplier_id left join categories c on c.id = i.category_id`;
+         case when i.status <> 'confirmed' or i.doc_type = 'NC' then 0 else greatest(0, i.total_cents - z.settled) end::int as outstanding_cents,
+         case when i.status <> 'confirmed' or i.doc_type = 'NC' then 0 else greatest(0, z.settled - i.total_cents) end::int as excess_cents
+  from invoices i cross join lateral (select
+           coalesce((select sum(p.amount_cents) from payments p where p.invoice_id = i.id), 0)
+           + coalesce((select sum(n.total_cents) from invoices n where n.credited_invoice_id = i.id and n.status = 'confirmed'), 0) as settled) z
+  left join suppliers s on s.id = i.supplier_id left join categories c on c.id = i.category_id`;
 
 export type InvoiceFilter = {
   state?: "review" | "unpaid" | "overdue" | "paid" | "void"; supplierId?: string; categoryId?: string;
@@ -50,13 +52,14 @@ export function listInvoices(tx: Tx, f: InvoiceFilter) {
 
 export type Totals = { spent_cents: number; previous_cents: number; owed_cents: number; overdue_cents: number; review_count: number; loose_credit_cents: number };
 /** `from`..`to` é o período atual; `prevFrom`..`prevTo` o período com que se compara. Valores com IVA. */
+// loose_credit_cents: notas de crédito soltas mais o que as associadas passam do valor em dívida.
 export async function totals(tx: Tx, p: { from: string; to: string; prevFrom: string; prevTo: string; today: string }): Promise<Totals> {
   const spent = (a: string, b: string) => sql`coalesce(sum(case when x.doc_type = 'NC' then -x.total_cents else x.total_cents end) filter (where x.status = 'confirmed' and x.issue_date between ${a} and ${b}), 0)::int`;
   const [r] = await rows<Totals>(tx, sql`select ${spent(p.from, p.to)} as spent_cents, ${spent(p.prevFrom, p.prevTo)} as previous_cents,
       coalesce(sum(x.outstanding_cents), 0)::int as owed_cents,
       coalesce(sum(x.outstanding_cents) filter (where x.due_date < ${p.today}), 0)::int as overdue_cents,
       count(*) filter (where x.status = 'review')::int as review_count,
-      coalesce((select sum(n.total_cents) from invoices n where n.doc_type = 'NC' and n.status = 'confirmed' and n.credited_invoice_id is null), 0)::int as loose_credit_cents
+      coalesce((select sum(n.total_cents) from invoices n where n.doc_type = 'NC' and n.status = 'confirmed' and n.credited_invoice_id is null), 0)::int + coalesce(sum(x.excess_cents), 0)::int as loose_credit_cents
     from (${invoiceBase}) x`);
   return r;
 }
@@ -95,13 +98,19 @@ export const purchaseHistory = (tx: Tx, f: { itemIds?: string[]; supplierId?: st
     order by p.date, p.confirmed_at, p.position`);
 };
 
+// O mesmo artigo em duas linhas da mesma fatura é uma só compra, ao preço médio.
+const deliveries = sql`
+  select q.item_id, q.item, q.base_unit, q.supplier_id, q.supplier, q.invoice_id, q.date, q.confirmed_at,
+         sum(q.base_qty) as base_qty, sum(q.net_cents)::int as net_cents, (sum(q.net_cents) / 100.0 / sum(q.base_qty))::float8 as unit_price
+  from (${purchases}) q group by q.item_id, q.item, q.base_unit, q.supplier_id, q.supplier, q.invoice_id, q.date, q.confirmed_at`;
+
 export type PriceChange = Purchase & { previous_price: number; previous_date: string; change_pct: number };
 /** Cada compra comparada com a anterior do mesmo artigo ao mesmo fornecedor. Só subidas ≥ `minPct`. */
 export const priceRises = (tx: Tx, f: { from: string; minPct: number; invoiceId?: string }) => rows<PriceChange>(tx, sql`
   select * from (
     select w.*, ((w.unit_price / w.previous_price - 1) * 100)::float8 as change_pct from (
       select p.*, lag(p.unit_price) over prev as previous_price, lag(p.date) over prev as previous_date
-      from (${purchases}) p window prev as (partition by p.item_id, p.supplier_id order by p.date, p.confirmed_at, p.position)
+      from (${deliveries}) p window prev as (partition by p.item_id, p.supplier_id order by p.date, p.confirmed_at)
     ) w where w.previous_price is not null
   ) z where z.date >= ${f.from} and round(z.change_pct::numeric, 2) >= ${f.minPct}::numeric ${f.invoiceId ? sql`and z.invoice_id = ${f.invoiceId}::uuid` : sql``}
   order by z.date desc, z.change_pct desc`);

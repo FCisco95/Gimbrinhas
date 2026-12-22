@@ -31,3 +31,9 @@ describe("QR da AT", () => {
     FS.replace("*G:FS CDVF/12345", ""), `${FS}*A:123456789`,
   ])("devolve null para %j", (text) => expect(parseAtQr(text)).toBeNull());
 });
+
+it("recusa caracteres de controlo, que a base de dados não aceita", () => {
+  const ok = "A:123456789*B:999999990*C:PT*D:FS*E:N*F:20190812*G:FS CDVF/12345*H:CDF7T5HD-12345*I1:PT*I7:0.65*I8:0.15*N:0.15*O:0.80*Q:YhGV*R:9999";
+  expect(parseAtQr(ok)).not.toBeNull();
+  expect(parseAtQr(ok.replace("CDVF", "CD\u0000F"))).toBeNull();
+});

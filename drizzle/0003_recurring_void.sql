@@ -1,0 +1,2 @@
+DROP INDEX "invoices_recurring_uq";--> statement-breakpoint
+CREATE UNIQUE INDEX "invoices_recurring_uq" ON "invoices" USING btree ("org_id","recurring_id","issue_date") WHERE "invoices"."recurring_id" is not null and "invoices"."status" <> 'void';

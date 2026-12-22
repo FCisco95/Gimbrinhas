@@ -32,7 +32,7 @@ export function DocumentView({ doc, label = "documento" }: { doc: Doc; label?: s
           )}
           <a className={buttonClass("quiet")} href={src} target="_blank" rel="noreferrer">Abrir à parte</a>
         </div>
-        {pdf ? <iframe src={src} title={`Fatura em PDF: ${doc.filename}`} className="h-[70dvh] w-full lg:h-[82dvh]" /> : (
+        {pdf ? <iframe src={`${src}#navpanes=0&view=FitH`} title={`Fatura em PDF: ${doc.filename}`} className="h-[70dvh] w-full lg:h-[82dvh]" /> : (
           <div tabIndex={0} className="max-h-[70dvh] overflow-auto bg-sunk lg:max-h-[82dvh]">
             <img src={src} alt={`Fotografia da fatura (${doc.filename})`} style={{ width: `${ZOOMS[zoom] * 100}%` }} className="max-w-none" />
           </div>

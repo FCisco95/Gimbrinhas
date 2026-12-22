@@ -6,6 +6,7 @@ import { BASE_UNITS } from "@/db/schema";
 import { isIsoDate } from "@/domain/dates";
 import { toCents } from "@/domain/money";
 import { isValidNif } from "@/domain/nif";
+import { MAX_PIXELS } from "./decode-qr";
 
 /*
  * Leitura do cabeçalho e das linhas com o Claude. O documento é input não confiável: a resposta
@@ -112,15 +113,16 @@ async function contentBlock(bytes: Uint8Array, mime: string): Promise<Anthropic.
   if (mime === "application/pdf")
     return { type: "document", source: { type: "base64", media_type: "application/pdf", data: Buffer.from(bytes).toString("base64") } };
   // Cópia só para o modelo: direita (EXIF) e dentro dos limites da API. O original fica intacto.
-  const jpeg = await sharp(bytes).rotate().flatten({ background: "#ffffff" }).resize({ width: 2576, height: 2576, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 88 }).toBuffer();
+  const jpeg = await sharp(bytes, { limitInputPixels: MAX_PIXELS }).rotate().flatten({ background: "#ffffff" }).resize({ width: 2576, height: 2576, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 88 }).toBuffer();
   return { type: "image", source: { type: "base64", media_type: "image/jpeg", data: jpeg.toString("base64") } };
 }
 
 /** null quando não há chave configurada. Lança erro quando a leitura falha. */
 export async function extractWithAi(bytes: Uint8Array, mime: string, client?: Anthropic): Promise<Extracted | null> {
+  // Uma só tentativa: a função tem 60 s, e se a IA falhar ainda se guarda a fatura com os dados do QR.
   if (!client) {
     if (!process.env.ANTHROPIC_API_KEY) return null;
-    client = new Anthropic({ timeout: 45_000, maxRetries: 1 });
+    client = new Anthropic({ timeout: 40_000, maxRetries: 0 });
   }
   const res = await client.messages.parse({
     model: process.env.EXTRACTION_MODEL || DEFAULT_MODEL, // ver o comentário de encaminhamento em DEFAULT_MODEL

@@ -12,7 +12,10 @@ import { parseAtQr, type AtQr } from "./qr";
 export type QrSearch = { qr: AtQr | null; warnings: string[] };
 
 const MAX_PDF_PAGES = 6;
-const MAX_PIXELS = 60_000_000;
+/** Um PDF de 1 MB pode trazer uma imagem de vários GB depois de aberta. 40 MP chega para um A4 a 600 dpi. */
+export const MAX_PIXELS = 40_000_000;
+/** Descodificadores de JPEG 2000 e JBIG2, comuns em digitalizadores. */
+const PDF_WASM = path.join(process.cwd(), "node_modules/pdfjs-dist/wasm/");
 
 let zxing: Promise<unknown> | undefined;
 /** O .wasm vem de node_modules: sem isto a biblioteca ia buscá-lo a uma CDN. */
@@ -53,7 +56,7 @@ async function searchImage(bytes: Uint8Array): Promise<AtQr[]> {
 async function searchPdf(bytes: Uint8Array): Promise<QrSearch> {
   const [{ getDocument }, { createCanvas }] = await Promise.all([import("pdfjs-dist/legacy/build/pdf.mjs"), import("@napi-rs/canvas")]);
   // Cópia: o pdf.js fica com o buffer. Sem fontes do sistema, para dar o mesmo em todas as máquinas.
-  const task = getDocument({ data: bytes.slice(), useSystemFonts: false, verbosity: 0 });
+  const task = getDocument({ data: bytes.slice(), maxImageSize: MAX_PIXELS, wasmUrl: PDF_WASM, useSystemFonts: false, verbosity: 0 });
   try {
     const doc = await task.promise;
     const count = doc.numPages;

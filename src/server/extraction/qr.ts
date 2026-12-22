@@ -40,7 +40,7 @@ function amount(value: string | undefined): number | null {
 /** null quando o texto não é um QR da AT (ou está incompleto ao ponto de não servir). */
 export function parseAtQr(text: string): AtQr | null {
   const raw = text.trim();
-  if (!raw.startsWith("A:") || raw.length > 2000) return null;
+  if (!raw.startsWith("A:") || raw.length > 2000 || /\p{Cc}/u.test(raw)) return null;
 
   const fields: Record<string, string> = {};
   for (const part of raw.split("*")) {

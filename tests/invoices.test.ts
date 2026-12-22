@@ -65,6 +65,12 @@ describe("dívida", () => {
     expect((await s.inA((tx) => listSuppliers(tx, period.today)))[0].owed_cents).toBe(-1272);
     expect((await s.inA((tx) => totals(tx, period))).loose_credit_cents).toBe(1272);
   });
+  it("crédito acima da dívida aparece como crédito por usar", async () => {
+    const id = await make();
+    await s.inA((tx) => addPayment(tx, s.a, id, { amountCents: 1272, paidOn: "2026-12-05", method: "cash" }));
+    await make({ docType: "NC", number: "NC 1", creditedInvoiceId: id, netCents: 600, vatCents: 36, totalCents: 636, lines: [] });
+    expect(await s.inA((tx) => totals(tx, period))).toMatchObject({ owed_cents: 0, loose_credit_cents: 636 });
+  });
   it("nota de crédito não aponta para fatura de outro fornecedor", async () => {
     const id = await make();
     await expect(make({ docType: "NC", number: "NC 1", creditedInvoiceId: id, supplier: { kind: "new", name: "Outro", nif: null }, lines: [] })).rejects.toThrow(/mesmo fornecedor/);
@@ -93,6 +99,10 @@ describe("preços", () => {
     expect(row.avg_price).toBeCloseTo(23 / 22); // ponderada pela quantidade, não 1,05
     expect(row.last_price).toBeCloseTo(1.1);
   });
+  it("o mesmo artigo em duas linhas da mesma fatura não é uma subida", async () => {
+    await make({ lines: [line({ netCents: 600 }), line({ netCents: 1200 })] });
+    expect(await s.inA((tx) => priceRises(tx, { from: "2026-01-01", minPct: 3 }))).toEqual([]);
+  });
   it("ofertas não estragam o preço", async () => {
     await make({ lines: [line(), line({ netCents: 0 })] });
     expect(await s.inA((tx) => purchaseHistory(tx, {}))).toHaveLength(1);
@@ -104,6 +114,21 @@ describe("preços", () => {
     expect(m[0]?.factor).toBe(6);
     expect(m[1]).toBeNull();
   });
+});
+
+it("recorrente anulada pode ser lançada outra vez na mesma data", async () => {
+  await make();
+  const list = await s.inA(async (tx) => {
+    const [sup] = await tx.select().from(suppliers);
+    const [r] = await tx.insert(recurringExpenses).values({ orgId: s.a, supplierId: sup.id, description: "Renda", netCents: 95000, frequency: "monthly", dayOfMonth: 1, nextDate: "2026-12-01" }).returning();
+    await generateRecurring(tx, s.a, "2026-12-02");
+    const [first] = await tx.select().from(invoices).where(eq(invoices.recurringId, r.id));
+    await voidInvoice(tx, first.id);
+    await tx.update(recurringExpenses).set({ netCents: 100000, nextDate: "2026-12-01" }).where(eq(recurringExpenses.id, r.id));
+    expect(await generateRecurring(tx, s.a, "2026-12-02")).toBe(1);
+    return tx.select().from(invoices).where(eq(invoices.recurringId, r.id));
+  });
+  expect(list.map((i) => [i.status, i.totalCents]).sort()).toEqual([["confirmed", 100000], ["void", 95000]]);
 });
 
 it("débito direto nasce pago", async () => {

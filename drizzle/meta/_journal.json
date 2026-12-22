@@ -22,6 +22,13 @@
       "when": 1797961634125,
       "tag": "0002_recurring_auto_paid",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797962297349,
+      "tag": "0003_recurring_void",
+      "breakpoints": true
     }
   ]
 }

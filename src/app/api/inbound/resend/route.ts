@@ -75,6 +75,7 @@ export async function POST(request: Request) {
       .filter((a) => (a.size ?? 0) <= MAX_FILE_BYTES)
       .slice(0, MAX_ATTACHMENTS);
 
+    let failed = false;
     for (const a of list) {
       const file = await fetch(a.download_url, { signal: AbortSignal.timeout(15_000) });
       if (!file.ok) throw new Error(`descarga de anexo: ${file.status}`);
@@ -84,10 +85,13 @@ export async function POST(request: Request) {
           await ingestDocument({ db, orgId: org.id }, { bytes, filename: a.filename ?? "anexo", source: "email" }, { skipKnownFile: true });
         } catch (e) {
           // Tipo não suportado ou ficheiro grande: repetir não resolve.
-          if (!(e instanceof UserError)) throw e;
+          if (e instanceof UserError) continue;
+          console.error("anexo falhou:", e instanceof Error ? e.name : "erro");
+          failed = true; // os outros anexos entram na mesma
         }
       }
     }
+    if (failed) return reply(500);
   } catch (e) {
     console.error("email de faturas falhou:", e instanceof Error ? e.name : "erro");
     return reply(500);

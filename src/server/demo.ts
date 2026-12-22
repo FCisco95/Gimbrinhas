@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { withOrg, type Db } from "@/db/client";
 import { categories, invoiceLines, invoices, items, locations, organizations, payments, recurringExpenses, supplierItems, suppliers } from "@/db/schema";
@@ -15,10 +16,17 @@ const pending = new Map<string, Promise<void>>();
 export async function ensureDemoOrg(db: Db, orgId: string) {
   let job = pending.get(orgId);
   if (!job) {
-    job = seedDemo(db, orgId).catch((e) => { pending.delete(orgId); throw e; });
+    // Só junta pedidos simultâneos. Depois volta a verificar: a organização pode ter sido despejada.
+    job = seedDemo(db, orgId).finally(() => pending.delete(orgId));
     pending.set(orgId, job);
   }
   await job;
+}
+
+/** Ids iguais em todas as instâncias: um link aberto noutra instância continua a existir. */
+function stableId(orgId: string, key: string) {
+  const h = createHash("sha256").update(`${orgId}:${key}`).digest("hex");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 
 type Unit = "kg" | "l" | "un";
@@ -60,9 +68,9 @@ async function seedDemo(db: Db, orgId: string) {
     await tx.update(categories).set({ monthlyBudgetCents: 260_000 }).where(eq(categories.name, "Alimentação"));
     await tx.update(categories).set({ monthlyBudgetCents: 40_000 }).where(eq(categories.name, "Bebidas"));
     const [loc] = await tx.select().from(locations);
-    const sup = new Map((await tx.insert(suppliers).values(SUPPLIERS.map((s) => ({ orgId, name: s.name, nif: s.nif, paymentTermsDays: s.terms, categoryId: cats.get(s.cat) }))).returning())
+    const sup = new Map((await tx.insert(suppliers).values(SUPPLIERS.map((s) => ({ id: stableId(orgId, s.key), orgId, name: s.name, nif: s.nif, paymentTermsDays: s.terms, categoryId: cats.get(s.cat) }))).returning())
       .map((row) => [SUPPLIERS.find((s) => s.nif === row.nif)!.key as SupplierKey, row]));
-    const it = new Map((await tx.insert(items).values(LINES.map((l) => ({ orgId, name: l.item, baseUnit: l.base }))).returning()).map((r) => [r.name, r.id]));
+    const it = new Map((await tx.insert(items).values(LINES.map((l) => ({ id: stableId(orgId, l.item), orgId, name: l.item, baseUnit: l.base }))).returning()).map((r) => [r.name, r.id]));
     await tx.insert(supplierItems).values(LINES.map((l) => ({
       orgId, supplierId: sup.get(l.s)!.id, descriptionKey: normalizeKey(l.desc), unitKey: normalizeKey(l.unit), itemId: it.get(l.item)!, factor: l.factor,
     })));
@@ -71,7 +79,7 @@ async function seedDemo(db: Db, orgId: string) {
     const lines: (typeof invoiceLines.$inferInsert)[] = [];
     const pays: (typeof payments.$inferInsert)[] = [];
     const push = (key: SupplierKey, date: string, number: string, over: Partial<typeof invoices.$inferInsert> = {}, delivery?: number, qtyScale = 1) => {
-      const id = crypto.randomUUID();
+      const id = stableId(orgId, `${key}:${number}`);
       const s = sup.get(key)!;
       let net = 0, vat = 0;
       if (delivery !== undefined) for (const [position, l] of LINES.filter((x) => x.s === key).entries()) {

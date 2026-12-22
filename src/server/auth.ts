@@ -3,6 +3,7 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
+import { eq } from "drizzle-orm";
 import { getDb, type Db } from "@/db/client";
 import * as schema from "@/db/schema";
 import { createOrganization } from "./organizations";
@@ -26,7 +27,13 @@ const build = (db: Db) =>
             if (!(await signupOpen(db))) throw new APIError("FORBIDDEN", { message: "O registo está fechado." });
           },
           after: async (u) => {
-            await createOrganization(db, u.id, "O meu restaurante");
+            try {
+              await createOrganization(db, u.id, "O meu restaurante");
+            } catch (e) {
+              // Um utilizador sem organização fechava o registo e deixava toda a gente de fora.
+              await db.delete(schema.user).where(eq(schema.user.id, u.id));
+              throw e;
+            }
           },
         },
       },

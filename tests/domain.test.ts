@@ -29,6 +29,10 @@ describe("duplicados", () => {
   const p = (o: Partial<DuplicateProbe>): DuplicateProbe => ({ id: "1", supplierId: "s", docType: "FT", numberKey: "A1", atcud: null, totalCents: 1000, issueDate: "2026-12-10", sha256: null, recurringId: null, ...o });
   it("mesmo número", () => expect(duplicateReason(p({}), p({ id: "2" }))).toBe("number"));
   it("mesmo ficheiro, mesmo sem fornecedor", () => expect(duplicateReason(p({ sha256: "x", supplierId: null }), p({ id: "2", sha256: "x" }))).toBe("file"));
+  it("o número ganha ao ficheiro: o mesmo documento nunca passa por suspeita", () => {
+    expect(duplicateReason(p({ sha256: "x" }), p({ id: "2", sha256: "x" }))).toBe("number");
+    expect(duplicateReason(p({ sha256: "x", atcud: "Z-1", numberKey: "B" }), p({ id: "2", sha256: "x", atcud: "Z-1" }))).toBe("number");
+  });
   it("mesmo valor a 3 dias é suspeita, a 4 não", () => {
     expect(duplicateReason(p({}), p({ id: "2", numberKey: "B", issueDate: "2026-12-13" }))).toBe("amount");
     expect(duplicateReason(p({}), p({ id: "2", numberKey: "B", issueDate: "2026-12-14" }))).toBeNull();

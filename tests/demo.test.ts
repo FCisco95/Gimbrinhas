@@ -1,5 +1,7 @@
 import { randomUUID } from "node:crypto";
+import { eq } from "drizzle-orm";
 import { expect, it } from "vitest";
+import { organizations } from "@/db/schema";
 import { openPglite, withOrg } from "@/db/client";
 import { addDays, todayInLisbon } from "@/domain/dates";
 import { SUPPLIER_NIFS_FOR_TEST, ensureDemoOrg } from "@/server/demo";
@@ -23,5 +25,11 @@ it("a demonstração mostra cada funcionalidade e isola visitantes", async () =>
     expect((await listInvoices(tx, { state: "overdue", today })).length).toBeGreaterThan(0);
     expect(await listItems(tx, addDays(today, -365))).toHaveLength(11);
   });
+  // Despejada para dar lugar a outros, a demonstração volta a nascer com os mesmos ids.
+  const ids = () => withOrg(db, v1, async (tx) => (await listInvoices(tx, { today })).filter((i) => i.source === "sample").map((i) => i.id).sort());
+  const before = await ids();
+  await db.delete(organizations).where(eq(organizations.id, v1));
+  await ensureDemoOrg(db, v1);
+  expect(await ids()).toEqual(before);
   expect(SUPPLIER_NIFS_FOR_TEST.filter((n) => !isValidNif(n))).toEqual([]);
 });

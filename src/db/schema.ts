@@ -201,7 +201,7 @@ export const invoices = pgTable("invoices", {
   unique("invoices_org_id_uq").on(t.orgId, t.id),
   // Última defesa contra duplicados: a mesma fatura do mesmo fornecedor só pode contar uma vez.
   uniqueIndex("invoices_confirmed_uq").on(t.orgId, t.supplierId, t.docType, t.numberKey).where(sql`${t.status} = 'confirmed' and ${t.numberKey} is not null`),
-  uniqueIndex("invoices_recurring_uq").on(t.orgId, t.recurringId, t.issueDate).where(sql`${t.recurringId} is not null`),
+  uniqueIndex("invoices_recurring_uq").on(t.orgId, t.recurringId, t.issueDate).where(sql`${t.recurringId} is not null and ${t.status} <> 'void'`),
   index("invoices_status_idx").on(t.orgId, t.status, t.issueDate),
   index("invoices_supplier_idx").on(t.orgId, t.supplierId),
   foreignKey({ columns: [t.orgId, t.locationId], foreignColumns: [locations.orgId, locations.id], name: "invoices_location_fk" }),
