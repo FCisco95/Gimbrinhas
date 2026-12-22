@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
+/*
+ * Comanda: o bloco de pedidos em papel químico. A via branca é o papel, a tinta é azul-químico,
+ * e a segunda via (amarela) marca o que está à espera de alguém. Vermelho só para dinheiro a perder.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --paper: #ffffff; --desk: #eef1f6; --sunk: #f6f8fb; --rule: #d5dbe7;
+  --ink: #141c33; --ink-2: #4c5775;
+  --carbon: #2438a8; --carbon-ink: #ffffff; --carbon-soft: #e4e8fb;
+  --copy: #ffe98a; --copy-soft: #fff6cf; --copy-ink: #5b4300;
+  --alert: #b3261e; --alert-soft: #fde8e4; --ok: #0f6b46; --ok-soft: #dff3ea;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+    --paper: #171d2e; --desk: #0e1320; --sunk: #1d2437; --rule: #323c56;
+    --ink: #eef1fa; --ink-2: #a6b0ca;
+    --carbon: #9fb0ff; --carbon-ink: #0e1533; --carbon-soft: #27315a;
+    --copy: #e8c84a; --copy-soft: #3a3214; --copy-ink: #ffeaa0;
+    --alert: #ff9b8e; --alert-soft: #46201d; --ok: #7ddcb0; --ok-soft: #15392b;
   }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-paper: var(--paper); --color-desk: var(--desk); --color-sunk: var(--sunk); --color-rule: var(--rule);
+  --color-ink: var(--ink); --color-ink-2: var(--ink-2);
+  --color-carbon: var(--carbon); --color-carbon-ink: var(--carbon-ink); --color-carbon-soft: var(--carbon-soft);
+  --color-copy: var(--copy); --color-copy-soft: var(--copy-soft); --color-copy-ink: var(--copy-ink);
+  --color-alert: var(--alert); --color-alert-soft: var(--alert-soft); --color-ok: var(--ok); --color-ok-soft: var(--ok-soft);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
 }
+@layer base {
+  body { background: var(--desk); color: var(--ink); font-feature-settings: "tnum"; font-size: 1rem; line-height: 1.5; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.15; }
+  :focus-visible { outline: 2px solid var(--carbon); outline-offset: 2px; border-radius: 4px; }
+  button, [role="button"], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+@utility title { font-weight: 700; font-stretch: 115%; letter-spacing: -0.015em; }
+/* O picotado onde a folha se rasga do bloco. */
+@utility perforated {
+  border-top: 2px dashed var(--rule);
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
