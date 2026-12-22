@@ -216,6 +216,8 @@ export type ExtractionInfo = {
   header: "qr" | "ai" | "none";
   lines: "ai" | "sample" | "none";
   warnings: string[];
+  /** Conteúdo da embalagem lido no documento, pela ordem das linhas. É só sugestão para a revisão. */
+  packaging?: ({ factor: number; baseUnit: (typeof BASE_UNITS)[number] } | null)[];
 };
 export const invoiceLines = pgTable("invoice_lines", {
   id: id(), orgId: org(),

@@ -1,0 +1,19 @@
+{
+  "title": "Peixaria: nota de crédito",
+  "hint": "Devolução de polvo, a abater a uma fatura.",
+  "file": "credito.png",
+  "supplierName": "Peixe do Dia (exemplo)",
+  "lines": [
+    {
+      "description": "POLVO T3 CONG",
+      "quantity": 2,
+      "unit": "KG",
+      "netCents": 2980,
+      "vatRate": 6,
+      "packaging": {
+        "factor": 1,
+        "baseUnit": "kg"
+      }
+    }
+  ]
+}

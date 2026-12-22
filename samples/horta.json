@@ -1,0 +1,41 @@
+{
+  "title": "Frutas e legumes: artigo novo",
+  "hint": "Traz uma linha que a app nunca viu.",
+  "file": "horta.jpg",
+  "supplierName": "Horta do Vale (exemplo)",
+  "lines": [
+    {
+      "description": "TOMATE RAMA CAT I",
+      "quantity": 3,
+      "unit": "CX",
+      "netCents": 3096,
+      "vatRate": 6,
+      "packaging": {
+        "factor": 6,
+        "baseUnit": "kg"
+      }
+    },
+    {
+      "description": "LIMAO",
+      "quantity": 5,
+      "unit": "KG",
+      "netCents": 850,
+      "vatRate": 6,
+      "packaging": {
+        "factor": 1,
+        "baseUnit": "kg"
+      }
+    },
+    {
+      "description": "COENTROS MOLHO",
+      "quantity": 20,
+      "unit": "UN",
+      "netCents": 1100,
+      "vatRate": 6,
+      "packaging": {
+        "factor": 1,
+        "baseUnit": "un"
+      }
+    }
+  ]
+}

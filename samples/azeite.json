@@ -1,0 +1,30 @@
+{
+  "title": "Mercearia: o azeite subiu",
+  "hint": "Fatura com um artigo bem mais caro do que na última entrega.",
+  "file": "azeite.png",
+  "supplierName": "Armazéns Trindade (exemplo)",
+  "lines": [
+    {
+      "description": "AZEITE VE GARRAFAO 5L",
+      "quantity": 4,
+      "unit": "GF",
+      "netCents": 14800,
+      "vatRate": 6,
+      "packaging": {
+        "factor": 5,
+        "baseUnit": "l"
+      }
+    },
+    {
+      "description": "ARROZ CAROLINO 5KG",
+      "quantity": 5,
+      "unit": "SC",
+      "netCents": 3050,
+      "vatRate": 6,
+      "packaging": {
+        "factor": 5,
+        "baseUnit": "kg"
+      }
+    }
+  ]
+}

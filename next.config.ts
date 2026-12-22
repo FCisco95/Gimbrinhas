@@ -2,9 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // PGlite e zxing carregam .wasm em tempo de execução; ficam fora do bundle.
-  serverExternalPackages: ["@electric-sql/pglite", "zxing-wasm", "sharp"],
+  serverExternalPackages: ["@electric-sql/pglite", "zxing-wasm", "sharp", "pdfjs-dist", "@napi-rs/canvas"],
   outputFileTracingIncludes: {
-    "/**": ["./drizzle/**/*", "./samples/**/*", "./node_modules/@electric-sql/pglite/dist/*.{wasm,data}", "./node_modules/zxing-wasm/dist/reader/*.wasm"],
+    "/**": ["./drizzle/**/*", "./samples/**/*", "./node_modules/@electric-sql/pglite/dist/*.{wasm,data}", "./node_modules/zxing-wasm/dist/reader/*.wasm", "./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs"],
   },
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
   turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } } },
