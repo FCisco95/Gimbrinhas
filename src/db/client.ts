@@ -8,6 +8,11 @@ export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
 export type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
 
 export const isDemo = () => process.env.COMANDA_DEMO === "1";
+/**
+ * Demonstração alojada sem base de dados: cada instância tem a sua cópia em memória, por isso
+ * só se consulta. Com DATABASE_URL, ou em local, cada visitante pode gravar.
+ */
+export const isReadOnlyDemo = () => isDemo() && Boolean(process.env.VERCEL) && !process.env.DATABASE_URL;
 
 const migrationsFolder = path.join(process.cwd(), "drizzle");
 
@@ -34,8 +39,8 @@ const globalDb = globalThis as unknown as { comandaDb?: Promise<Db> };
 
 export function getDb(): Promise<Db> {
   globalDb.comandaDb ??= (async () => {
-    if (isDemo()) return openPglite();
     if (process.env.DATABASE_URL) return openPostgres(process.env.DATABASE_URL);
+    if (isDemo()) return openPglite();
     if (process.env.VERCEL) throw new Error("Falta DATABASE_URL (ou COMANDA_DEMO=1 para a demonstração).");
     return openPglite(path.join(process.cwd(), ".data", "pg"));
   })().catch((e) => {

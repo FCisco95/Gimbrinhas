@@ -6,6 +6,9 @@ Feita para restaurantes portugueses. Em desenvolvimento: serve para experimentar
 
 ## Experimentar
 
+[Ver a demonstração](https://comanda-rouge.vercel.app): dados inventados, só de consulta.
+
+Para mexer a sério, corre no teu computador.
 Precisas de Node 24 e pnpm. Não precisas de contas nem de chaves.
 
 ```sh
@@ -17,7 +20,7 @@ pnpm dev       # app a sério, base de dados local em .data/pg
 ## O que faz
 
 - **Entrada de faturas** por fotografia, ficheiro ou email.
-- **Leitura pelo QR fiscal**: fornecedor, número, data, IVA e total vêm do código que a lei obriga a imprimir. Sem IA e sem adivinhar.
+- **Leitura pelo QR fiscal**: NIF do fornecedor, número, data, IVA e total vêm do código que a lei obriga a imprimir. Sem IA e sem adivinhar.
 - **Linhas por IA** (opcional): lê os artigos, e tu confirmas antes de contar.
 - **Memória**: depois de dizeres uma vez que `TOMATE RAMA CX` são 6 kg de tomate, nunca mais pergunta.
 - **Subidas de preço** por kg, litro ou unidade, mesmo quando a embalagem muda.

@@ -20,6 +20,8 @@ Toda a leitura e escrita corre com um papel sem privilégios, com RLS forçada e
 ## 6. Alojamento
 A demonstração pública é não comercial e pode viver no plano Hobby da Vercel. O uso diário por um restaurante é comercial: pede Vercel Pro ou outro alojamento (a app é um servidor Next.js normal). Por decidir antes de entrarem dados reais.
 
+A demonstração não tem base de dados: cada instância cria a mesma cópia em memória, por isso é só de consulta. Guardar em memória foi testado e falhava, porque a Vercel responde a partir de várias instâncias. Com `DATABASE_URL` passa a gravar.
+
 ## 7. Ficheiros na base de dados, por agora
 Menos um serviço para configurar, a mesma RLS e uma só cópia de segurança. A cerca de 300 KB por fatura, 1 GB dá para umas 3000. Mudar para armazenamento de objetos quando passar de 500 MB.
 

@@ -3,10 +3,10 @@ import { eq } from "drizzle-orm";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
-import { getDb, isDemo, withOrg, type Db, type Tx } from "@/db/client";
+import { getDb, isDemo, isReadOnlyDemo, withOrg, type Db, type Tx } from "@/db/client";
 import { memberships } from "@/db/schema";
 import { getAuth } from "./auth";
-import { ensureDemoOrg } from "./demo";
+import { ensureDemoOrg, SHARED_DEMO_ORG } from "./demo";
 
 export const DEMO_COOKIE = "comanda_demo";
 export type Ctx = { orgId: string; userId: string | null; demo: boolean; db: Db };
@@ -16,7 +16,7 @@ export const getCtx = cache(async (): Promise<Ctx> => {
   const requestHeaders = await headers(); // primeiro: durante a build pára aqui, sem abrir a base de dados
   const db = await getDb();
   if (isDemo()) {
-    const visitor = (await cookies()).get(DEMO_COOKIE)?.value;
+    const visitor = isReadOnlyDemo() ? SHARED_DEMO_ORG : (await cookies()).get(DEMO_COOKIE)?.value;
     if (!visitor || !/^[0-9a-f-]{36}$/.test(visitor)) throw new Error("Demonstração sem visitante: falta o cookie definido em proxy.ts.");
     await ensureDemoOrg(db, visitor);
     return { orgId: visitor, userId: null, demo: true, db };

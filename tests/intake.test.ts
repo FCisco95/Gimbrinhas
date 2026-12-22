@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 import sharp from "sharp";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import type Anthropic from "@anthropic-ai/sdk";
-import { loadSample, SAMPLE_IDS } from "@/app/(app)/capturar/samples";
+import { loadSample, SAMPLE_IDS } from "@/server/samples";
 import { openPglite, withOrg, type Db } from "@/db/client";
 import { documents, invoiceLines, invoices, items, organizations, suppliers } from "@/db/schema";
 import { ensureDemoOrg } from "@/server/demo";

@@ -56,7 +56,7 @@ async function writeLines(tx: Tx, orgId: string, invoiceId: string, lines: LineI
   }
 }
 
-export type DraftMeta = { source: Source; documentId?: string; atcud?: string | null; qrRaw?: string | null; extraction?: ExtractionInfo; recurringId?: string };
+export type DraftMeta = { id?: string; source: Source; documentId?: string; atcud?: string | null; qrRaw?: string | null; extraction?: ExtractionInfo; recurringId?: string };
 
 /** Cria uma fatura por rever. Não conta para totais nem preços até ser confirmada. */
 export async function createDraft(tx: Tx, orgId: string, input: InvoiceInput, meta: DraftMeta): Promise<string> {

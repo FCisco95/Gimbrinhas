@@ -11,8 +11,6 @@ import { verifySignature } from "./verify";
  * O endereço é <inbox_token>@domínio. Nunca registar remetentes, assuntos ou nomes de ficheiros.
  */
 
-export const maxDuration = 60;
-
 const MAX_ATTACHMENTS = 10;
 const addresses = z.array(z.string().max(320)).max(100).nullish();
 const event = z.object({

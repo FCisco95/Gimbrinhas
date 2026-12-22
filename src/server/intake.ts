@@ -24,6 +24,8 @@ export type IntakeOptions = {
   skipKnownFile?: boolean;
   /** Exemplos: as linhas vêm de um ficheiro e a data é ajustada para parecer recente. */
   sample?: { supplierName: string; lines: ExtractedLine[]; issueDate: string };
+  /** Ids fixos, para a demonstração ser igual em todas as instâncias. */
+  ids?: { document: string; invoice: string };
   /** Substituível nos testes. */
   readWithAi?: typeof extractWithAi;
 };
@@ -84,10 +86,10 @@ export async function ingestDocument(
     const { input, extraction } = await assemble(tx, { qr: search.qr, ai, sample: opts.sample, orgNif: org?.nif ?? null, warnings: [...search.warnings, ...warnings] });
 
     const [doc] = await tx.insert(documents)
-      .values({ orgId: ctx.orgId, filename, mime, sizeBytes: bytes.length, sha256, bytes, source })
+      .values({ id: opts.ids?.document, orgId: ctx.orgId, filename, mime, sizeBytes: bytes.length, sha256, bytes, source })
       .returning({ id: documents.id });
     const invoiceId = await createDraft(tx, ctx.orgId, input, {
-      source, documentId: doc.id, atcud: search.qr?.atcud ?? null, qrRaw: search.qr?.raw ?? null, extraction,
+      id: opts.ids?.invoice, source, documentId: doc.id, atcud: search.qr?.atcud ?? null, qrRaw: search.qr?.raw ?? null, extraction,
     });
     return { invoiceId, existing: false };
   });

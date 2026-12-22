@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
 import { addDays, todayInLisbon } from "@/domain/dates";
-import type { IntakeFile, IntakeOptions } from "@/server/intake";
+import type { IntakeFile, IntakeOptions } from "./intake";
 
 /* As faturas de exemplo em samples/ (geradas por scripts/make-samples.ts). */
 

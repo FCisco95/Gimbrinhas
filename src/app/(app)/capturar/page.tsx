@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui";
 import { getCtx } from "@/server/context";
 import { Capture } from "./capture";
-import { readSample, SAMPLE_IDS } from "./samples";
+import { readSample, SAMPLE_IDS } from "@/server/samples";
 import { Samples } from "./sample-list";
 
 export const metadata: Metadata = { title: "Juntar fatura" };
-export const maxDuration = 60;
-
 export default async function CapturePage() {
   const { demo } = await getCtx();
   if (!demo) {

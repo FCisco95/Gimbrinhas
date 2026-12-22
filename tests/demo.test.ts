@@ -1,10 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { organizations } from "@/db/schema";
 import { openPglite, withOrg } from "@/db/client";
 import { addDays, todayInLisbon } from "@/domain/dates";
-import { SUPPLIER_NIFS_FOR_TEST, ensureDemoOrg } from "@/server/demo";
+import { ensureDemoOrg, sampleInvoiceId, SHARED_DEMO_ORG, SUPPLIER_NIFS_FOR_TEST } from "@/server/demo";
+import { generateRecurring } from "@/server/recurring";
+import { SAMPLE_IDS } from "@/server/samples";
 import { isValidNif } from "@/domain/nif";
 import { findDuplicates } from "@/server/invoices";
 import { listInvoices, listItems, priceRises } from "@/server/queries";
@@ -32,4 +34,27 @@ it("a demonstração mostra cada funcionalidade e isola visitantes", async () =>
   await ensureDemoOrg(db, v1);
   expect(await ids()).toEqual(before);
   expect(SUPPLIER_NIFS_FOR_TEST.filter((n) => !isValidNif(n))).toEqual([]);
+});
+
+it("a demonstração só de consulta é igual em duas instâncias, exemplos incluídos", async () => {
+  vi.stubEnv("COMANDA_DEMO", "1");
+  vi.stubEnv("VERCEL", "1");
+  vi.stubEnv("DATABASE_URL", "");
+  try {
+    const instance = async () => {
+      const db = await openPglite();
+      await ensureDemoOrg(db, SHARED_DEMO_ORG);
+      return withOrg(db, SHARED_DEMO_ORG, async (tx) => {
+        const today = todayInLisbon();
+        expect(await generateRecurring(tx, SHARED_DEMO_ORG, today)).toBe(0); // ids aleatórios ficavam diferentes
+        return (await listInvoices(tx, { today })).map((i) => `${i.id} ${i.document_id} ${i.supplier_id} ${i.total_cents}`).sort();
+      });
+    };
+    const a = await instance(); // em sequência: no mesmo processo partilham a fila de arranque
+    const b = await instance();
+    expect(a).toEqual(b);
+    for (const id of SAMPLE_IDS) expect(a.some((x) => x.startsWith(sampleInvoiceId(SHARED_DEMO_ORG, id)))).toBe(true);
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });

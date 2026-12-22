@@ -1,13 +1,14 @@
 import "server-only";
 import { unstable_rethrow } from "next/navigation";
 import { ZodError } from "zod";
-import type { Tx } from "@/db/client";
+import { isReadOnlyDemo, type Tx } from "@/db/client";
 import type { ActionResult } from "@/lib/action";
 import { run, type Ctx } from "./context";
 import { UserError } from "./errors";
 
 /** Embrulha uma server action: sessão, transação da organização e erros legíveis. */
 export async function act<T>(fn: (tx: Tx, ctx: Ctx) => Promise<T>): Promise<ActionResult<T>> {
+  if (isReadOnlyDemo()) return { ok: false, error: "Esta demonstração é só para ver: não grava nada." };
   try {
     return { ok: true, data: await run(fn) };
   } catch (e) {

@@ -4,10 +4,12 @@ import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import type { ActionResult } from "@/lib/action";
+import { isReadOnlyDemo } from "@/db/client";
 import { getCtx } from "@/server/context";
+import { sampleInvoiceId } from "@/server/demo";
 import { UserError } from "@/server/errors";
 import { ingestDocument, MAX_FILE_BYTES } from "@/server/intake";
-import { loadSample, SAMPLE_IDS } from "./samples";
+import { loadSample, SAMPLE_IDS } from "@/server/samples";
 
 /* Não usam `act`: a leitura do ficheiro é lenta e tem de ficar fora da transação. */
 
@@ -41,6 +43,7 @@ export async function trySample(id: string) {
   return safely(async () => {
     const ctx = await getCtx();
     if (!ctx.demo) throw new UserError("Os exemplos só existem na demonstração.");
+    if (isReadOnlyDemo()) return { invoiceId: sampleInvoiceId(ctx.orgId, z.enum(SAMPLE_IDS).parse(id)) };
     const sample = await loadSample(z.enum(SAMPLE_IDS).parse(id));
     return ingestDocument(ctx, sample.file, sample.opts);
   });

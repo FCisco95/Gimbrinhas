@@ -1,13 +1,19 @@
 import { createHash } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
-import { withOrg, type Db } from "@/db/client";
+import { isReadOnlyDemo, withOrg, type Db } from "@/db/client";
 import { categories, invoiceLines, invoices, items, locations, organizations, payments, recurringExpenses, supplierItems, suppliers } from "@/db/schema";
 import { addDays, addMonths, todayInLisbon } from "@/domain/dates";
 import { toCents } from "@/domain/money";
 import { normalizeDocNumber, normalizeKey } from "@/domain/text";
+import { ingestDocument } from "./intake";
 import { createOrganization } from "./organizations";
+import { loadSample, SAMPLE_IDS, type SampleId } from "./samples";
 
 /* Restaurante, fornecedores, NIFs e preços inventados. Qualquer semelhança é coincidência. */
+
+/** Organização única da demonstração só de consulta. */
+export const SHARED_DEMO_ORG = "00000000-0000-4000-8000-00000000de30";
+export const sampleInvoiceId = (orgId: string, id: SampleId) => stableId(orgId, `sample:${id}`);
 
 const MAX_DEMO_ORGS = 40;
 const pending = new Map<string, Promise<void>>();
@@ -118,14 +124,24 @@ async function seedDemo(db: Db, orgId: string) {
     }, 5, 1.1);
     void again;
 
+    // As rendas já lançadas; a próxima gera-se sozinha.
+    const rent = stableId(orgId, "renda");
+    for (const m of [2, 1, 0]) {
+      const date = addMonths(`${today.slice(0, 7)}-01`, -m);
+      const r = push("renda", date, "Renda do espaço", { id: stableId(orgId, `renda:${m}`), docType: "DR", numberKey: null, source: "recurring", recurringId: rent, netCents: 95_000, totalCents: 95_000 });
+      pays.push({ orgId, invoiceId: r.id, amountCents: 95_000, paidOn: date, method: "direct_debit" });
+    }
+
+    await tx.insert(recurringExpenses).values([
+      { id: rent, orgId, supplierId: sup.get("renda")!.id, categoryId: cats.get("Rendas e espaço"), locationId: loc.id, description: "Renda do espaço", netCents: 95_000, vatCents: 0, frequency: "monthly", dayOfMonth: 1, nextDate: addMonths(`${today.slice(0, 7)}-01`, 1), autoPaid: true },
+    ]);
     await tx.insert(invoices).values(invs);
     await tx.insert(invoiceLines).values(lines);
     await tx.insert(payments).values(pays);
-
-    const start = `${addMonths(today, -2).slice(0, 7)}-01`;
-    await tx.insert(recurringExpenses).values([
-      { orgId, supplierId: sup.get("renda")!.id, categoryId: cats.get("Rendas e espaço"), locationId: loc.id, description: "Renda do espaço", netCents: 95_000, vatCents: 0, frequency: "monthly", dayOfMonth: 1, nextDate: start, autoPaid: true },
-    ]);
   });
+  if (isReadOnlyDemo()) for (const id of SAMPLE_IDS) {
+    const { file, opts } = await loadSample(id);
+    await ingestDocument({ db, orgId }, file, { ...opts, ids: { invoice: sampleInvoiceId(orgId, id), document: stableId(orgId, `doc:${id}`) } });
+  }
 }
 export const SUPPLIER_NIFS_FOR_TEST = SUPPLIERS.map((s) => s.nif);
