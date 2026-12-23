@@ -16,7 +16,7 @@ describe("teste guiado", () => {
   });
   it("o resumo diz o que falta e conta as faturas", () => {
     const text = guidedReport({ ...answer(started, true, 76_000), invoices: { right: 3, wrong: 1, unread: 2 }, note: " Rápido " });
-    expect(text).toContain("consegui, 1 min 15 s");
+    expect(text).toContain("respondi, 1 min 15 s");
     expect(text).toContain("por fazer");
     expect(text).toContain("faturas: 6. Certas: 3. Com erros: 1. Sem leitura: 2.");
     expect(text).toContain("O que me faz falta: Rápido");

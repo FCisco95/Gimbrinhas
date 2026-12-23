@@ -25,7 +25,7 @@ export default async function Page({ searchParams }: PageProps<"/entrar">) {
         </>
       )}
       <AuthForm mode="in" />
-      {open && <p className="text-center"><Link href="/criar-conta" className="inline-flex min-h-11 items-center font-semibold text-carbon">Criar conta</Link></p>}
+      {open && <p className="text-center"><Link href="/criar-conta" className="inline-flex min-h-11 items-center font-semibold text-brand">Criar conta</Link></p>}
     </Sheet>
   );
 }

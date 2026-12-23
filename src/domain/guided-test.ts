@@ -9,11 +9,11 @@ export type TaskResult = { outcome: Outcome; seconds: number; reply?: string };
 export type GuidedTask = { id: string; title: string; hint: string; ask?: string };
 
 export const GUIDED_TASKS: readonly GuidedTask[] = [
-  { id: "vencidas", title: "Há faturas que já deviam estar pagas? Descobre de que fornecedores são.", ask: "De que fornecedores?", hint: "Abre Hoje e procura \u201cA pagar\u201d." },
-  { id: "subida", title: "Que carne subiu de preço, e para quanto?", ask: "Que carne, e a que preço está agora?", hint: "Abre Hoje e procura \u201cpreços subiram\u201d." },
-  { id: "fornecedor", title: "Quanto deves à Horta do Vale?", ask: "Quanto?", hint: "Abre Fornecedores, em baixo." },
-  { id: "juntar", title: "Chegou uma fatura da mercearia. Junta-a e vê se o total bate certo com o papel.", ask: "Qual é o total?", hint: "Carrega no botão da câmara e experimenta a fatura do azeite. Não precisas de confirmar." },
-  { id: "contabilista", title: "O contabilista pediu as faturas do mês passado. Encontra o ficheiro para lhe mandar.", hint: "Abre Contabilista. No telemóvel está em \u201cMais\u201d, em cima." },
+  { id: "vencidas", title: "Há faturas que já deviam estar pagas? Descobre de que fornecedores são.", ask: "De que fornecedores?", hint: "Está em Hoje, na parte \u201cA pagar\u201d." },
+  { id: "subida", title: "Que carne subiu de preço, e para quanto?", ask: "Que carne, e a que preço está agora?", hint: "Está em Hoje, na parte \u201cpreços subiram\u201d." },
+  { id: "fornecedor", title: "Quanto deves à Horta do Vale?", ask: "Quanto?", hint: "Está em Fornecedores." },
+  { id: "juntar", title: "Chegou uma fatura da mercearia. Regista-a na app e vê quanto é o total.", ask: "Qual é o total?", hint: "Toca no botão da máquina fotográfica e experimenta a fatura do azeite." },
+  { id: "contabilista", title: "O contabilista pediu as faturas do mês passado. Encontra onde se descarregam.", hint: "Está em Faturas, no botão \u201cMandar ao contabilista\u201d." },
 ];
 
 export type InvoiceCheck = "right" | "wrong" | "unread";
@@ -40,7 +40,7 @@ export function nextTask(results: GuidedState["results"]): Pick<GuidedState, "cu
   return { current: i === -1 ? null : i };
 }
 
-const OUTCOME_TEXT: Record<Outcome, string> = { ok: "consegui", hint: "consegui com dica", fail: "NÃO consegui" };
+const OUTCOME_TEXT: Record<Outcome, string> = { ok: "respondi", hint: "respondi com ajuda", fail: "NÃO consegui" };
 const time = (s: number) => (s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`);
 
 /** O resumo que se manda por mensagem. Só contagens: nada do que está nas faturas. */

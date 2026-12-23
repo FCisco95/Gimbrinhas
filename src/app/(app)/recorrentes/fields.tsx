@@ -37,7 +37,7 @@ export function RecurringFields({ suppliers, categories, defaults, minDate }: {
       </Field>
       <Field label="Próxima data" hint="Repete neste dia. Em meses curtos, no último."><Input type="date" name="nextDate" defaultValue={defaults.nextDate} min={minDate} required /></Field>
       <label className="flex min-h-11 items-center gap-3 sm:col-span-2">
-        <input type="checkbox" name="autoPaid" defaultChecked={defaults.autoPaid} className="size-5 accent-[var(--carbon)]" />
+        <input type="checkbox" name="autoPaid" defaultChecked={defaults.autoPaid} className="size-5 accent-[var(--brand)]" />
         <span>Débito direto: fica logo como paga</span>
       </label>
     </div>

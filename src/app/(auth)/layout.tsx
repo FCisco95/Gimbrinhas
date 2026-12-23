@@ -1,8 +1,12 @@
+import { Logo } from "@/components/logo";
+
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center px-4 py-8">
-      <p className="title mb-4 text-center text-3xl text-carbon">Gimbrinhas</p>
-      {children}
-    </main>
+    <div className="min-h-dvh bg-house px-4 py-10">
+      <main className="mx-auto flex w-full max-w-sm flex-col">
+        <Logo className="mx-auto mb-8 h-24" />
+        {children}
+      </main>
+    </div>
   );
 }

@@ -30,12 +30,12 @@ export default async function Page({ searchParams }: PageProps<"/exportar">) {
   const withoutInvoice = s ? s.noFile - s.recurringNoFile : 0;
   return (
     <div className="max-w-2xl">
-      <PageHeader title="Contabilista">Um ZIP com as faturas do período, por categoria, e um resumo para o Excel.</PageHeader>
+      <PageHeader title="Contabilista">Todas as faturas do período num só ficheiro, arrumadas por categoria, com um resumo para o Excel.</PageHeader>
       <Sheet className="space-y-5 p-4 sm:p-6">
         <div className="flex flex-wrap gap-2">
           {options.map((o) => (
             <Link key={o.label} href={`/exportar?de=${o.de}&ate=${o.ate}`} aria-current={o.de === from && o.ate === to ? "true" : undefined}
-              className={buttonClass("secondary", o.de === from && o.ate === to ? "border-carbon bg-carbon-soft text-carbon" : undefined)}>{o.label}</Link>
+              className={buttonClass("secondary", o.de === from && o.ate === to ? "border-brand bg-brand-soft text-brand" : undefined)}>{o.label}</Link>
           ))}
         </div>
         <form method="get" action="/exportar" className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
@@ -47,10 +47,10 @@ export default async function Page({ searchParams }: PageProps<"/exportar">) {
         {!s ? <Notice tone="alert">A data de início é depois do fim. Troca-as.</Notice> : (
           <div className="space-y-3 pt-4 perforated">
             <p className="text-lg"><strong>{s.count}</strong> {s.count === 1 ? "fatura confirmada" : "faturas confirmadas"} de {formatDate(from)} a {formatDate(to)}.</p>
-            {withoutInvoice > 0 && <Notice>{withoutInvoice === 1 ? "1 fatura não tem ficheiro." : `${withoutInvoice} faturas não têm ficheiro.`} Vão no resumo, mas sem documento.</Notice>}
-            {s.recurringNoFile > 0 && <p className="text-ink-2">{s.recurringNoFile === 1 ? "1 despesa recorrente sem ficheiro" : `${s.recurringNoFile} despesas recorrentes sem ficheiro`} (vai só no resumo).</p>}
+            {withoutInvoice > 0 && <Notice>{withoutInvoice === 1 ? "1 fatura não tem fotografia nem PDF." : `${withoutInvoice} faturas não têm fotografia nem PDF.`} Aparecem só no resumo.</Notice>}
+            {s.recurringNoFile > 0 && <p className="text-ink-2">{s.recurringNoFile === 1 ? "1 despesa recorrente aparece" : `${s.recurringNoFile} despesas recorrentes aparecem`} só no resumo.</p>}
             {s.count > 0
-              ? <a href={`/api/exportar?de=${from}&ate=${to}`} download className={buttonClass("primary", "w-full sm:w-auto")}><Download size={18} aria-hidden />Descarregar ZIP</a>
+              ? <a href={`/api/exportar?de=${from}&ate=${to}`} download className={buttonClass("primary", "w-full sm:w-auto")}><Download size={18} aria-hidden />Descarregar tudo (ZIP)</a>
               : <p className="text-ink-2">Não há nada para exportar neste período.</p>}
           </div>
         )}

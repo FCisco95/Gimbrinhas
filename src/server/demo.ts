@@ -52,10 +52,12 @@ const LINES: { s: SupplierKey; item: string; base: Unit; vat: number; desc: stri
   { s: "horta", item: "Tomate", base: "kg", vat: 6, desc: "TOMATE RAMA CAT I", unit: "CX", factor: 6, qty: 3, prices: [1.45, 1.45, 1.5, 1.52, 1.6, 1.72] },
   { s: "horta", item: "Batata", base: "kg", vat: 6, desc: "BATATA BRANCA SC 20KG", unit: "SC", factor: 20, qty: 2, prices: [0.68, 0.68, 0.68, 0.7, 0.7, 0.7] },
   { s: "horta", item: "Limão", base: "kg", vat: 6, desc: "LIMAO", unit: "KG", factor: 1, qty: 5, prices: [1.9, 1.85, 1.8, 1.8, 1.75, 1.7] },
-  { s: "talho", item: "Bochecha de porco", base: "kg", vat: 6, desc: "BOCHECHA PORCO S/OSSO", unit: "KG", factor: 1, qty: 12, prices: [6.9, 6.9, 7.1, 7.1, 7.2, 7.2] },
-  { s: "talho", item: "Novilho (lombo)", base: "kg", vat: 6, desc: "LOMBO NOVILHO NAC", unit: "KG", factor: 1, qty: 6, prices: [21.5, 21.5, 21.9, 22.4, 22.4, 23.8] },
+  { s: "talho", item: "Frango do campo", base: "kg", vat: 6, desc: "FRANGO CAMPO INT", unit: "KG", factor: 1, qty: 20, prices: [4.2, 4.2, 4.3, 4.3, 4.3, 4.3] },
+  { s: "talho", item: "Vazia maturada", base: "kg", vat: 6, desc: "VAZIA NOVILHO MATURADA", unit: "KG", factor: 1, qty: 6, prices: [21.5, 21.5, 21.9, 22.4, 22.4, 23.8] },
   { s: "peixe", item: "Polvo", base: "kg", vat: 6, desc: "POLVO T3 CONG", unit: "KG", factor: 1, qty: 8, prices: [13.2, 13.2, 13.6, 13.9, 13.9, 14.9] },
   { s: "peixe", item: "Bacalhau", base: "kg", vat: 6, desc: "BACALHAU GRAUDO DEM", unit: "KG", factor: 1, qty: 7, prices: [14.8, 14.8, 14.8, 14.6, 14.6, 14.6] },
+  { s: "peixe", item: "Camarão", base: "kg", vat: 6, desc: "CAMARAO 30/40 CONG", unit: "CX", factor: 2, qty: 3, prices: [12.9, 12.9, 12.6, 12.6, 12.6, 12.6] },
+  { s: "peixe", item: "Corvina", base: "kg", vat: 6, desc: "CORVINA FRESCA", unit: "KG", factor: 1, qty: 5, prices: [11.8, 11.5, 11.9, 11.6, 11.6, 11.4] },
   { s: "bebidas", item: "Vinho tinto da casa", base: "l", vat: 13, desc: "VT REGIONAL TEJO BIB 5L", unit: "UN", factor: 5, qty: 8, prices: [2.1, 2.1, 2.1, 2.1, 2.15, 2.15] },
   { s: "bebidas", item: "Água 0,75 l", base: "un", vat: 6, desc: "AGUA LISA 0.75 VD CX12", unit: "CX", factor: 12, qty: 6, prices: [0.52, 0.52, 0.52, 0.55, 0.55, 0.55] },
   { s: "mercearia", item: "Azeite virgem extra", base: "l", vat: 6, desc: "AZEITE VE GARRAFAO 5L", unit: "GF", factor: 5, qty: 4, prices: [5.6, 5.6, 5.75, 5.9, 5.9, 6.35] },
@@ -67,7 +69,7 @@ async function seedDemo(db: Db, orgId: string) {
   if (exists) return;
   // Memória da instância: ao passar o limite, sai a demonstração mais antiga.
   await db.execute(sql`delete from organizations where id in (select id from organizations order by created_at desc offset ${MAX_DEMO_ORGS - 1})`);
-  await createOrganization(db, null, "Taberna do Largo", orgId);
+  await createOrganization(db, null, "Dados de exemplo", orgId);
   await withOrg(db, orgId, async (tx) => {
     const today = todayInLisbon();
     const cats = new Map((await tx.select().from(categories)).map((c) => [c.name, c.id]));

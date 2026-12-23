@@ -26,17 +26,17 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/faturas
 
   return (
     <>
-      <PageHeader title="Faturas" action={<Link href="/faturas/nova" className={buttonClass("secondary")}>Escrever à mão</Link>} />
+      <PageHeader title="Faturas" action={<div className="flex flex-wrap gap-2"><Link href="/exportar" className={buttonClass("secondary", "whitespace-nowrap px-3.5 text-[0.95rem]")}>Mandar ao contabilista</Link><Link href="/faturas/nova" className={buttonClass("secondary", "whitespace-nowrap px-3.5 text-[0.95rem]")}>Escrever à mão</Link></div>} />
 
       <nav aria-label="Estado" className="mb-3 flex flex-wrap gap-1">
         {TABS.filter((t) => t.key !== "anuladas" || f.tab.key === "anuladas" || f.tab.key === "todas").map((t) => (
           <Link key={t.key} href={filterHref(f, t.key)} aria-current={t.key === f.tab.key ? "page" : undefined}
-            className={cn("flex min-h-11 items-center rounded-md px-3 font-semibold", t.key === f.tab.key ? "bg-carbon text-carbon-ink" : "text-ink-2 hover:bg-paper")}>{t.label}</Link>
+            className={cn("flex min-h-11 items-center rounded-md px-3 font-semibold", t.key === f.tab.key ? "bg-brand text-brand-ink" : "text-ink-2 hover:bg-paper")}>{t.label}</Link>
         ))}
       </nav>
 
       <details className="mb-4" open={f.filtered}>
-        <summary className="min-h-11 content-center font-semibold text-carbon">Filtrar e procurar</summary>
+        <summary className="min-h-11 content-center font-semibold text-brand">Filtrar e procurar</summary>
         {/* A chave repõe os campos quando o URL muda. */}
         <form key={filterHref(f, f.tab.key)} action="/faturas" role="search" className="mt-2 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <input type="hidden" name="estado" value={f.tab.key} />
@@ -89,7 +89,7 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/faturas
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.id} className="border-t border-rule hover:bg-sunk">
-                    <td className="px-4"><Link href={`/faturas/${r.id}`} className="flex min-h-11 items-center font-semibold text-carbon">{r.supplier ?? "Sem fornecedor"}</Link></td>
+                    <td className="px-4"><Link href={`/faturas/${r.id}`} className="flex min-h-11 items-center font-semibold text-brand">{r.supplier ?? "Sem fornecedor"}</Link></td>
                     <td className="px-4">{r.number ?? <span className="text-ink-2">{DOC_LABELS[r.doc_type]}</span>}</td>
                     <td className="px-4 whitespace-nowrap">{r.issue_date ? formatDate(r.issue_date) : "Sem data"}</td>
                     <td className="px-4 text-ink-2">{r.category}</td>

@@ -3,14 +3,14 @@ import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "secondary" | "quiet" | "danger";
 const variants: Record<Variant, string> = {
-  primary: "bg-carbon text-carbon-ink hover:brightness-110",
-  secondary: "border border-rule bg-paper text-ink hover:border-carbon",
-  quiet: "text-carbon hover:bg-carbon-soft",
+  primary: "bg-brand text-brand-ink hover:brightness-110",
+  secondary: "border border-rule bg-paper text-ink hover:border-brand",
+  quiet: "text-brand hover:bg-brand-soft",
   danger: "border border-alert text-alert hover:bg-alert-soft",
 };
 /** Classes de botão, também para <Link>. Alvo mínimo de 44 px. */
 export const buttonClass = (variant: Variant = "primary", className?: string) =>
-  cn("inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-[0.95rem] font-semibold transition disabled:opacity-50", variants[variant], className);
+  cn("inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-base font-semibold transition disabled:opacity-50", variants[variant], className);
 export const Button = ({ variant, className, type = "button", ...p }: ComponentProps<"button"> & { variant?: Variant }) =>
   <button type={type} className={buttonClass(variant, className)} {...p} />;
 
@@ -29,7 +29,7 @@ export const PageHeader = ({ title, children, action }: { title: ReactNode; chil
 
 type Tone = "neutral" | "wait" | "alert" | "ok" | "info";
 const tones: Record<Tone, string> = {
-  neutral: "bg-sunk text-ink-2", wait: "bg-copy text-[#3d2e00]", alert: "bg-alert-soft text-alert", ok: "bg-ok-soft text-ok", info: "bg-carbon-soft text-carbon",
+  neutral: "bg-sunk text-ink-2", wait: "bg-copy text-[#3d2e00]", alert: "bg-alert-soft text-alert", ok: "bg-ok-soft text-ok", info: "bg-brand-soft text-brand",
 };
 export const Tag = ({ tone = "neutral", children }: { tone?: Tone; children: ReactNode }) => (
   <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded px-2 py-0.5 text-sm font-semibold", tones[tone])}>{children}</span>
@@ -37,7 +37,7 @@ export const Tag = ({ tone = "neutral", children }: { tone?: Tone; children: Rea
 
 /** Aviso dentro da página. "alert" é anunciado por leitores de ecrã. */
 export const Notice = ({ tone = "wait", children, className }: { tone?: "wait" | "alert" | "ok" | "info"; children: ReactNode; className?: string }) => (
-  <div role={tone === "alert" ? "alert" : "status"} className={cn("rounded-md px-4 py-3", { wait: "bg-copy-soft text-copy-ink", alert: "bg-alert-soft text-alert", ok: "bg-ok-soft text-ok", info: "bg-carbon-soft text-carbon" }[tone], className)}>{children}</div>
+  <div role={tone === "alert" ? "alert" : "status"} className={cn("rounded-md px-4 py-3", { wait: "bg-copy-soft text-copy-ink", alert: "bg-alert-soft text-alert", ok: "bg-ok-soft text-ok", info: "bg-brand-soft text-brand" }[tone], className)}>{children}</div>
 );
 
 export const Empty = ({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) => (
@@ -56,6 +56,6 @@ export const Field = ({ label, hint, error, children, className }: { label: stri
   </label>
 );
 /** text-base (16 px) evita que o iPhone faça zoom ao focar. */
-export const inputClass = "block min-h-11 w-full rounded-md border border-rule bg-paper px-3 text-base text-ink placeholder:text-ink-2/70 focus:border-carbon";
+export const inputClass = "block min-h-11 w-full rounded-md border border-rule bg-paper px-3 text-base text-ink placeholder:text-ink-2/70 focus:border-brand";
 export const Input = ({ className, ...p }: ComponentProps<"input">) => <input className={cn(inputClass, className)} {...p} />;
 export const Select = ({ className, ...p }: ComponentProps<"select">) => <select className={cn(inputClass, className)} {...p} />;

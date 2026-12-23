@@ -58,7 +58,7 @@ export default async function Page() {
             ))}
           </ul>
           <details className="mt-2">
-            <summary className="flex min-h-11 items-center font-semibold text-carbon">Nova categoria</summary>
+            <summary className="flex min-h-11 items-center font-semibold text-brand">Nova categoria</summary>
             <ActionForm action={saveCategoryAction.bind(null, null)} submit="Juntar" done="Categoria criada." reset className="pt-2">
               <Field label="Nome"><Input name="name" required /></Field>
               <Field label="Orçamento mensal (€)" hint="Opcional."><Input name="monthlyBudgetCents" inputMode="decimal" /></Field>
@@ -70,10 +70,10 @@ export default async function Page() {
           <h2 className="text-xl font-bold">Artigos</h2>
           {articles.length ? (
             <details className="mt-1">
-              <summary className="flex min-h-11 items-center font-semibold text-carbon">Ver os {articles.length} artigos</summary>
+              <summary className="flex min-h-11 items-center font-semibold text-brand">Ver os {articles.length} artigos</summary>
               <ul className="divide-y divide-rule">
                 {articles.map((a) => (
-                  <li key={a.id}><Link href={`/precos/${a.id}`} className="flex min-h-11 items-center justify-between gap-3 hover:text-carbon"><span className="min-w-0 break-words">{a.name}</span><span className="text-sm text-ink-2">{a.baseUnit}</span></Link></li>
+                  <li key={a.id}><Link href={`/precos/${a.id}`} className="flex min-h-11 items-center justify-between gap-3 hover:text-brand"><span className="min-w-0 break-words">{a.name}</span><span className="text-sm text-ink-2">{a.baseUnit}</span></Link></li>
                 ))}
               </ul>
             </details>

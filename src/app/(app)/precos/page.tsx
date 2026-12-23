@@ -32,7 +32,7 @@ export default async function Page() {
                 const swing = i.min_price && i.max_price ? (i.max_price / i.min_price - 1) * 100 : 0;
                 return (
                   <li key={i.id}>
-                    <Link href={`/precos/${i.id}`} className="block py-3 hover:text-carbon">
+                    <Link href={`/precos/${i.id}`} className="block py-3 hover:text-brand">
                       <span className="flex justify-between gap-3 font-bold"><span className="min-w-0 break-words">{i.name}</span><span className="shrink-0">{formatEuro(i.spent_cents)}</span></span>
                       <span className="block text-sm">Último: <strong>{formatUnitPrice(i.last_price!)}</strong>/{i.base_unit} · média {formatUnitPrice(i.avg_price!)}</span>
                       <span className="block text-sm text-ink-2">

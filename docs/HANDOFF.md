@@ -1,11 +1,14 @@
-# Handoff (22/12/2026)
+# Handoff (23/12/2026)
 
 ## Estado
 - A app chama-se Gimbrinhas desde 23/12/2026. O nome antigo, "comanda", fica nos identificadores internos (papel `comanda_app`, `COMANDA_DEMO`, cookie, pasta local, projeto e endereço na Vercel): mudá-los não traz nada a quem usa.
 - Núcleo financeiro construído: entrada (foto, ficheiro, email), QR da AT, revisão, duplicados, dívida, preços por artigo, recorrentes, ZIP, login.
-- Demonstração: https://comanda-rouge.vercel.app. Só de consulta, dados inventados, sem base de dados. `pnpm demo` em local deixa gravar.
+- Demonstração: https://gimbrinhas-app.vercel.app. Só de consulta, dados inventados, sem base de dados. `pnpm demo` em local deixa gravar.
 - Cada push para `main` publica a demonstração (Vercel ligada ao GitHub).
 - Revisão independente de segurança e dinheiro feita; o que foi provado está corrigido e com teste.
+
+- Teste guiado em `/testar` (só na demonstração): cinco tarefas com a barra amarela, leitura do QR das faturas de quem testa no próprio aparelho, resultado por mensagem. Tarefas e resumo em `src/domain/guided-test.ts`.
+- Marca do restaurante: logótipo em `public/marca`, cores e letra em `src/app/globals.css`. Dá para adicionar ao ecrã principal do telemóvel.
 
 ## Por provar
 - Leitura das linhas pelo Claude: só testada com respostas simuladas, falta `ANTHROPIC_API_KEY`.

@@ -36,3 +36,11 @@ A lei (DL 28/2019) só deixa destruir o original com condições. A app guarda o
 
 ## 11. Licença AGPL-3.0
 Código aberto agora, sem deixar que alguém o venda como serviço fechado. Os autores podem mudar de licença mais tarde.
+
+## 12. Aspeto: a marca do restaurante
+
+Verde-garrafa e creme do logótipo, linho por baixo do papel, títulos em Kalnia e texto em Jost, como no site do restaurante. Dourado quer dizer "à espera de alguém" e a cor de vinho fica só para dinheiro a perder. O logótipo não se altera; o ícone usa o "g" dele dentro da cápsula da montra.
+
+## 13. Teste guiado: ler o QR no aparelho
+
+A demonstração é pública, por isso continua a não receber faturas verdadeiras. No teste, o QR é lido no browser: nada é enviado nem guardado, e o resumo leva só contagens e as respostas às tarefas. A leitura do servidor insiste mais, com tratamento de imagem.

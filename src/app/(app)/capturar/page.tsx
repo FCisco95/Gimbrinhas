@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader } from "@/components/ui";
 import { getCtx } from "@/server/context";
 import { Capture } from "./capture";
@@ -22,7 +23,7 @@ export default async function CapturePage() {
   }));
   return (
     <>
-      <PageHeader title="Juntar fatura">Na demonstração não se enviam ficheiros. Experimenta com uma destas faturas inventadas.</PageHeader>
+      <PageHeader title="Juntar fatura">Experimenta com uma destas faturas inventadas. Para leres as tuas, vai ao <Link href="/testar#passo-2" className="font-semibold text-brand underline">teste, passo 2</Link>.</PageHeader>
       <Samples samples={samples} />
     </>
   );

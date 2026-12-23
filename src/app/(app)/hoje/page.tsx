@@ -78,6 +78,17 @@ export default async function Page() {
           </section>
         )}
 
+        <Sheet className="p-4 sm:p-6 lg:col-start-2! lg:row-span-3 lg:row-start-1" aria-labelledby="pagar">
+          <h2 id="pagar" className="text-xl font-bold">A pagar</h2>
+          {!overdue.length && !soon.length && <p className="mt-1 text-ink-2">Nada vencido nem a vencer nos próximos 7 dias.</p>}
+          {overdue.length > 0 && <Bills title="Vencido" list={overdue} today={today} alert />}
+          {soon.length > 0 && <Bills title="Próximos 7 dias" list={soon} today={today} />}
+          <p className="mt-3 pt-3 text-sm text-ink-2 perforated">
+            Total em dívida: <strong>{formatEuro(d.totals.owed_cents)}</strong>
+            {credit > 0 && <> · Tens {formatEuro(credit)} em notas de crédito por usar.</>}
+          </p>
+        </Sheet>
+
         {rises.length > 0 && (
           <Sheet className="p-4 sm:p-6" aria-labelledby="subidas">
             <h2 id="subidas" className="text-xl font-bold text-alert">{rises.length === 1 ? "1 preço subiu" : `${rises.length} preços subiram`}</h2>
@@ -85,7 +96,7 @@ export default async function Page() {
             <ul className="mt-2 divide-y divide-rule">
               {rises.map((r) => (
                 <li key={`${r.itemId}:${r.supplierId}`}>
-                  <Link href={`/precos/${r.itemId}`} className="flex justify-between gap-3 py-3 hover:text-carbon">
+                  <Link href={`/precos/${r.itemId}`} className="flex justify-between gap-3 py-3 hover:text-brand">
                     <span className="min-w-0 break-words">
                       <strong>{r.item}</strong>
                       <span className="block text-sm text-ink-2">{r.supplier}</span>
@@ -102,17 +113,6 @@ export default async function Page() {
           </Sheet>
         )}
 
-        <Sheet className="p-4 sm:p-6 lg:col-start-2! lg:row-span-3 lg:row-start-1" aria-labelledby="pagar">
-          <h2 id="pagar" className="text-xl font-bold">A pagar</h2>
-          {!overdue.length && !soon.length && <p className="mt-1 text-ink-2">Nada vencido nem a vencer nos próximos 7 dias.</p>}
-          {overdue.length > 0 && <Bills title="Vencido" list={overdue} today={today} alert />}
-          {soon.length > 0 && <Bills title="Próximos 7 dias" list={soon} today={today} />}
-          <p className="mt-3 pt-3 text-sm text-ink-2 perforated">
-            Total em dívida: <strong>{formatEuro(d.totals.owed_cents)}</strong>
-            {credit > 0 && <> · Tens {formatEuro(credit)} em notas de crédito por usar.</>}
-          </p>
-        </Sheet>
-
         <Sheet className="p-4 sm:p-6" aria-labelledby="mes">
           <h2 id="mes" className="text-xl font-bold">Gasto este mês</h2>
           <p className="mt-1 text-3xl font-bold">{formatEuro(spent)}</p>
@@ -125,7 +125,7 @@ export default async function Page() {
             {categories.map((c) => <Category key={c.id} name={c.name} spent={c.spent_cents} budget={c.monthly_budget_cents} biggest={biggest} />)}
             {uncategorised > 0 && <Category name="Sem categoria" spent={uncategorised} budget={null} biggest={biggest} />}
           </ul>
-          <Link href="/definicoes" className="mt-2 inline-flex min-h-11 items-center font-semibold text-carbon">Mudar orçamentos</Link>
+          <Link href="/definicoes" className="mt-2 inline-flex min-h-11 items-center font-semibold text-brand">Mudar orçamentos</Link>
         </Sheet>
       </div>
     </>
@@ -137,7 +137,7 @@ function Bills({ title, list, today, alert }: { title: string; list: InvoiceRow[
     const days = i.due_date ? daysBetween(today, i.due_date) : null;
     return (
       <li key={i.id}>
-        <Link href={`/faturas/${i.id}`} className="flex justify-between gap-3 py-2 hover:text-carbon">
+        <Link href={`/faturas/${i.id}`} className="flex justify-between gap-3 py-2 hover:text-brand">
           <span className="min-w-0 break-words">
             <strong>{i.supplier}</strong>
             <span className={cn("block text-sm", alert ? "text-alert" : "text-ink-2")}>
@@ -155,7 +155,7 @@ function Bills({ title, list, today, alert }: { title: string; list: InvoiceRow[
       <ul className="divide-y divide-rule">{list.slice(0, 5).map(line)}</ul>
       {list.length > 5 && (
         <details>
-          <summary className="flex min-h-11 items-center font-semibold text-carbon">Ver mais {list.length - 5}</summary>
+          <summary className="flex min-h-11 items-center font-semibold text-brand">Ver mais {list.length - 5}</summary>
           <ul className="divide-y divide-rule">{list.slice(5).map(line)}</ul>
         </details>
       )}
@@ -172,7 +172,7 @@ function Category({ name, spent, budget, biggest }: { name: string; spent: numbe
         <span className="font-semibold">{name}</span>
         <span>{formatEuro(spent)}{budget !== null && <span className="text-ink-2"> de {formatEuro(budget)}</span>}</span>
       </p>
-      <div aria-hidden className="mt-1 h-2 rounded bg-sunk"><div className={cn("h-2 rounded", over ? "bg-alert" : "bg-carbon")} style={{ width: `${width}%` }} /></div>
+      <div aria-hidden className="mt-1 h-2 rounded bg-sunk"><div className={cn("h-2 rounded", over ? "bg-alert" : "bg-brand")} style={{ width: `${width}%` }} /></div>
       {over && <p className="text-sm font-semibold text-alert">Passou o orçamento em {formatEuro(spent - budget)}.</p>}
     </li>
   );

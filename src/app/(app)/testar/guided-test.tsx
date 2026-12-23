@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 const OwnInvoices = dynamic(() => import("./own-invoices").then((m) => m.OwnInvoices), { ssr: false, loading: () => <p className="mt-4 text-ink-2">A preparar…</p> });
 
 const OUTCOMES: Record<Outcome, { icon: typeof Check; text: string; className: string }> = {
-  ok: { icon: Check, text: "Conseguiste", className: "text-ok" },
+  ok: { icon: Check, text: "Respondido", className: "text-ok" },
   hint: { icon: CircleHelp, text: "Com ajuda", className: "text-copy-ink" },
   fail: { icon: X, text: "Não deu", className: "text-alert" },
 };
@@ -71,9 +71,10 @@ export function GuidedTest() {
       </Sheet>
 
       <Sheet className="p-4 sm:p-6" aria-labelledby="passo-2">
-        <h2 id="passo-2" className="text-xl font-bold">2. As tuas faturas</h2>
+        {allDone && <p className="mb-2 font-semibold text-ok">Tarefas feitas. Agora as tuas faturas.</p>}
+        <h2 id="passo-2" className="scroll-mt-[-10rem] text-xl font-bold">2. As tuas faturas</h2>
         <p className="mt-1 text-ink-2">Experimenta com faturas verdadeiras, quantas quiseres. São lidas neste aparelho: não são enviadas nem guardadas.</p>
-        <OwnInvoices key={round} />
+        <OwnInvoices key={round} tested={Object.values(s.invoices).reduce((a, b) => a + b, 0)} />
       </Sheet>
 
       <Sheet className="p-4 sm:p-6" aria-labelledby="passo-3">
@@ -83,11 +84,12 @@ export function GuidedTest() {
           <textarea rows={3} maxLength={1000} className={cn(inputClass, "py-2")} value={s.note} onChange={(e) => setGuided((x) => ({ ...x, note: e.target.value }))} />
         </label>
         <div className="mt-4 flex flex-wrap gap-2">
+          <p className="w-full text-ink-2">Toca no botão e escolhe, no WhatsApp, a pessoa que te mandou este link.</p>
           <a href={`https://wa.me/?text=${encodeURIComponent(report)}`} target="_blank" rel="noreferrer" className={buttonClass("primary", "min-h-12 w-full sm:w-auto")}>Mandar por WhatsApp</a>
           <Button variant="secondary" className="min-h-12 flex-1 sm:flex-none" onClick={copy}>{copied === "yes" ? "Copiado" : "Copiar texto"}</Button>
         </div>
         <details open={copied === "no" || undefined} className="mt-2">
-          <summary className="flex min-h-11 items-center font-semibold text-carbon">Ver o que vai ser enviado</summary>
+          <summary className="flex min-h-11 items-center font-semibold text-brand">Ver o que vai ser enviado</summary>
           <p className="whitespace-pre-wrap rounded-md bg-sunk p-3 text-sm">{report}</p>
         </details>
       </Sheet>

@@ -18,7 +18,7 @@ export default async function Page() {
         <ul className="divide-y divide-rule">
           {list.map((s) => (
             <li key={s.id}>
-              <Link href={`/fornecedores/${s.id}`} className="flex justify-between gap-3 py-3 hover:text-carbon">
+              <Link href={`/fornecedores/${s.id}`} className="flex justify-between gap-3 py-3 hover:text-brand">
                 <span className="min-w-0 break-words">
                   <strong>{s.name}</strong>
                   <span className="block text-sm text-ink-2">{s.last_date ? `Última fatura: ${formatDate(s.last_date)}` : "Sem faturas confirmadas"}</span>

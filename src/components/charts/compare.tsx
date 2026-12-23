@@ -37,8 +37,8 @@ export function Compare({ items }: { items: CompareItem[] }) {
             const on = selected.includes(i.id);
             const full = !on && selected.length >= MAX;
             return (
-              <label key={i.id} className={cn("flex min-h-11 items-center gap-2 rounded-md border px-3 text-sm font-semibold", on ? "border-carbon bg-carbon-soft text-carbon" : "border-rule", full ? "opacity-50" : "cursor-pointer")}>
-                <input type="checkbox" className="size-4 accent-[var(--carbon)]" checked={on} disabled={full}
+              <label key={i.id} className={cn("flex min-h-11 items-center gap-2 rounded-md border px-3 text-sm font-semibold", on ? "border-brand bg-brand-soft text-brand" : "border-rule", full ? "opacity-50" : "cursor-pointer")}>
+                <input type="checkbox" className="size-4 accent-[var(--brand)]" checked={on} disabled={full}
                   onChange={() => update("artigos", (on ? selected.filter((id) => id !== i.id) : [...selected, i.id]).join(","))} />
                 {i.name}
               </label>
@@ -49,7 +49,7 @@ export function Compare({ items }: { items: CompareItem[] }) {
       <div role="group" aria-label="Unidade do gráfico" className="flex flex-wrap gap-2">
         {([["pct", "Variação %"], ["eur", "€ por unidade"]] as const).map(([value, text]) => (
           <button key={value} type="button" aria-pressed={mode === value} disabled={value === "eur" && !sameUnit} onClick={() => update("ver", value)}
-            className={cn("min-h-11 rounded-md border px-3 text-sm font-semibold disabled:opacity-50", mode === value ? "border-carbon bg-carbon text-carbon-ink" : "border-rule")}>{text}</button>
+            className={cn("min-h-11 rounded-md border px-3 text-sm font-semibold disabled:opacity-50", mode === value ? "border-brand bg-brand text-brand-ink" : "border-rule")}>{text}</button>
         ))}
       </div>
       {!sameUnit && chosen.length > 1 && <p className="text-sm text-ink-2">Para ver em €, escolhe artigos com a mesma unidade.</p>}

@@ -1,44 +1,52 @@
 @import "tailwindcss";
 
 /*
- * Gimbrinhas: o bloco de pedidos em papel químico. A via branca é o papel, a tinta é azul-químico,
- * e a segunda via (amarela) marca o que está à espera de alguém. Vermelho só para dinheiro a perder.
+ * Gimbrinhas, a mesa posta: verde-garrafa e creme do logótipo, linho branco por baixo do papel.
+ * Dourado marca o que está à espera de alguém. Cor de vinho só para dinheiro a perder.
  */
 :root {
   color-scheme: light;
-  --paper: #ffffff; --desk: #eef1f6; --sunk: #f6f8fb; --rule: #d5dbe7;
-  --ink: #141c33; --ink-2: #4c5775;
-  --carbon: #2438a8; --carbon-ink: #ffffff; --carbon-soft: #e4e8fb;
-  --copy: #ffe98a; --copy-soft: #fff6cf; --copy-ink: #5b4300;
-  --alert: #b3261e; --alert-soft: #fde8e4; --ok: #0f6b46; --ok-soft: #dff3ea;
+  --paper: #fffefb; --desk: #f4f0e5; --sunk: #faf7ef; --rule: #dfd7c4;
+  --ink: #14261a; --ink-2: #4a5a4d;
+  --brand: #1f5229; --brand-ink: #f7ecd6; --brand-soft: #e2ebdd;
+  --house: #1b3c1d; --house-deep: #11271a; --cream: #f0e2c6; --cream-dim: #cdc8ae;
+  --copy: #f2cf7a; --copy-soft: #fbefcd; --copy-ink: #573f00;
+  --alert: #8f2438; --alert-soft: #f8e4e4; --ok: #17693a; --ok-soft: #ddefdf;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --paper: #171d2e; --desk: #0e1320; --sunk: #1d2437; --rule: #323c56;
-    --ink: #eef1fa; --ink-2: #a6b0ca;
-    --carbon: #9fb0ff; --carbon-ink: #0e1533; --carbon-soft: #27315a;
-    --copy: #e8c84a; --copy-soft: #3a3214; --copy-ink: #ffeaa0;
-    --alert: #ff9b8e; --alert-soft: #46201d; --ok: #7ddcb0; --ok-soft: #15392b;
+    --paper: #18301d; --desk: #0f2015; --sunk: #1e3923; --rule: #35513a;
+    --ink: #f3ead6; --ink-2: #bcc4ac;
+    --brand: #f0e2c6; --brand-ink: #1b3c1d; --brand-soft: #2c4a30;
+    --house: #11271a; --house-deep: #0b1a10;
+    --copy: #e3bd62; --copy-soft: #3b3417; --copy-ink: #fbe3a4;
+    --alert: #ffaaa8; --alert-soft: #4d2229; --ok: #9ddf9f; --ok-soft: #1d4a2a;
   }
 }
 @theme inline {
   --color-paper: var(--paper); --color-desk: var(--desk); --color-sunk: var(--sunk); --color-rule: var(--rule);
   --color-ink: var(--ink); --color-ink-2: var(--ink-2);
-  --color-carbon: var(--carbon); --color-carbon-ink: var(--carbon-ink); --color-carbon-soft: var(--carbon-soft);
+  --color-brand: var(--brand); --color-brand-ink: var(--brand-ink); --color-brand-soft: var(--brand-soft);
+  --color-house: var(--house); --color-house-deep: var(--house-deep); --color-cream: var(--cream); --color-cream-dim: var(--cream-dim);
   --color-copy: var(--copy); --color-copy-soft: var(--copy-soft); --color-copy-ink: var(--copy-ink);
   --color-alert: var(--alert); --color-alert-soft: var(--alert-soft); --color-ok: var(--ok); --color-ok-soft: var(--ok-soft);
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+  --font-display: var(--font-kalnia), Georgia, serif;
 }
 @layer base {
-  body { background: var(--desk); color: var(--ink); font-feature-settings: "tnum"; font-size: 1rem; line-height: 1.5; }
+  /* Ao mudar de página o Next encosta o conteúdo ao topo; isto deixa ver o cabeçalho e a barra do teste. */
+  html { scroll-padding-top: 16rem; }
+  body { background: var(--desk); color: var(--ink); font-feature-settings: "tnum"; font-size: 1.0625rem; line-height: 1.5; }
   h1, h2, h3 { text-wrap: balance; line-height: 1.15; }
-  :focus-visible { outline: 2px solid var(--carbon); outline-offset: 2px; border-radius: 4px; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
   button, [role="button"], select, summary { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
 }
-@utility title { font-weight: 700; font-stretch: 115%; letter-spacing: -0.015em; }
-/* O picotado onde a folha se rasga do bloco. */
+@utility title { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; }
+/* O pespontado da toalha. */
+@utility stitched { background-image: radial-gradient(circle, color-mix(in srgb, var(--cream) 55%, transparent) 1.5px, transparent 1.7px); background-size: 10px 6px; background-repeat: repeat-x; background-position: bottom 3px left; }
+/* O picotado do talão. */
 @utility perforated {
   border-top: 2px dashed var(--rule);
 }

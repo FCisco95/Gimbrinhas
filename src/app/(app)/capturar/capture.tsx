@@ -70,14 +70,14 @@ export function Capture() {
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
         onDrop={drop}
-        className={cn("rounded-lg lg:border-2 lg:border-dashed lg:p-8", over ? "lg:border-carbon lg:bg-carbon-soft" : "lg:border-rule")}
+        className={cn("rounded-lg lg:border-2 lg:border-dashed lg:p-8", over ? "lg:border-brand lg:bg-brand-soft" : "lg:border-rule")}
       >
         <div className="mx-auto flex max-w-md flex-col gap-3">
-          <label className={buttonClass("primary", cn("min-h-28 cursor-pointer flex-col text-lg focus-within:outline-2 focus-within:outline-carbon", busy && "pointer-events-none opacity-50"))}>
+          <label className={buttonClass("primary", cn("min-h-28 cursor-pointer flex-col text-lg focus-within:outline-2 focus-within:outline-brand", busy && "pointer-events-none opacity-50"))}>
             <Camera size={32} aria-hidden />Tirar fotografia
             <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => picked(e, "photo")} disabled={busy} />
           </label>
-          <label className={buttonClass("secondary", cn("min-h-14 cursor-pointer focus-within:outline-2 focus-within:outline-carbon", busy && "pointer-events-none opacity-50"))}>
+          <label className={buttonClass("secondary", cn("min-h-14 cursor-pointer focus-within:outline-2 focus-within:outline-brand", busy && "pointer-events-none opacity-50"))}>
             <FileUp size={20} aria-hidden />Escolher ficheiros
             <input type="file" multiple accept="application/pdf,image/*" className="sr-only" onChange={(e) => picked(e, "upload")} disabled={busy} />
           </label>

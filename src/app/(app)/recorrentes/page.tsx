@@ -36,7 +36,7 @@ export default async function Page() {
                 </div>
                 <p className="mt-2">{r.active ? <>Próxima: <strong>{formatDate(r.nextDate)}</strong></> : <Tag>Em pausa</Tag>}</p>
                 <details className="mt-1">
-                  <summary className="flex min-h-11 items-center font-semibold text-carbon">Editar ou {r.active ? "pausar" : "retomar"}</summary>
+                  <summary className="flex min-h-11 items-center font-semibold text-brand">Editar ou {r.active ? "pausar" : "retomar"}</summary>
                   <div className="space-y-4 pt-2">
                     <ActionForm action={saveRecurringAction.bind(null, r.id)}>
                       <RecurringFields suppliers={suppliers} categories={names} defaults={{

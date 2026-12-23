@@ -6,7 +6,7 @@ Feita para restaurantes portugueses. Em desenvolvimento: serve para experimentar
 
 ## Experimentar
 
-[Ver a demonstração](https://comanda-rouge.vercel.app): dados inventados, só de consulta.
+[Ver a demonstração](https://gimbrinhas-app.vercel.app): dados inventados, só de consulta.
 
 Para mexer a sério, corre no teu computador.
 Precisas de Node 24 e pnpm. Não precisas de contas nem de chaves.

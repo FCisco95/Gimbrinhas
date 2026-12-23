@@ -25,7 +25,7 @@ it("a demonstração mostra cada funcionalidade e isola visitantes", async () =>
     expect((await findDuplicates(tx, review[0].id))[0].reason).toBe("number");
     expect((await priceRises(tx, { from: addDays(today, -14), minPct: 3 })).length).toBeGreaterThanOrEqual(3);
     expect((await listInvoices(tx, { state: "overdue", today })).length).toBeGreaterThan(0);
-    expect(await listItems(tx, addDays(today, -365))).toHaveLength(11);
+    expect(await listItems(tx, addDays(today, -365))).toHaveLength(13);
   });
   // Despejada para dar lugar a outros, a demonstração volta a nascer com os mesmos ids.
   const ids = () => withOrg(db, v1, async (tx) => (await listInvoices(tx, { today })).filter((i) => i.source === "sample").map((i) => i.id).sort());

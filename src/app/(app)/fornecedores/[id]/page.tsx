@@ -43,12 +43,12 @@ export default async function Page({ params }: PageProps<"/fornecedores/[id]">) 
 
   return (
     <div className="max-w-3xl">
-      <Link href="/fornecedores" className="inline-flex min-h-11 items-center font-semibold text-carbon">← Fornecedores</Link>
+      <Link href="/fornecedores" className="inline-flex min-h-11 items-center font-semibold text-brand">← Fornecedores</Link>
       <PageHeader title={<span className="break-words">{s.name}</span>}>
         {(s.phone || s.email) && (
           <p className="flex flex-wrap gap-x-4">
-            {s.phone && <a href={`tel:${s.phone.replace(/[^+\d]/g, "")}`} className="inline-flex min-h-11 items-center font-semibold text-carbon">{s.phone}</a>}
-            {s.email && <a href={`mailto:${s.email}`} className="inline-flex min-h-11 items-center break-all font-semibold text-carbon">{s.email}</a>}
+            {s.phone && <a href={`tel:${s.phone.replace(/[^+\d]/g, "")}`} className="inline-flex min-h-11 items-center font-semibold text-brand">{s.phone}</a>}
+            {s.email && <a href={`mailto:${s.email}`} className="inline-flex min-h-11 items-center break-all font-semibold text-brand">{s.email}</a>}
           </p>
         )}
         <p>{s.paymentTermsDays === 0 ? "Pagamento a pronto." : `Pagamento a ${s.paymentTermsDays} dias.`}</p>
@@ -77,7 +77,7 @@ export default async function Page({ params }: PageProps<"/fornecedores/[id]">) 
           </ul>
           {invoices.length > 8 && (
             <details>
-              <summary className="flex min-h-11 items-center font-semibold text-carbon">Ver mais {invoices.length - 8}</summary>
+              <summary className="flex min-h-11 items-center font-semibold text-brand">Ver mais {invoices.length - 8}</summary>
               <ul className="divide-y divide-rule">{invoices.slice(8).map((i) => <InvoiceLine key={i.id} i={i} today={today} />)}</ul>
             </details>
           )}
@@ -89,7 +89,7 @@ export default async function Page({ params }: PageProps<"/fornecedores/[id]">) 
           <ul className="divide-y divide-rule">
             {articles.map(({ last, cents }) => (
               <li key={last.item_id}>
-                <Link href={`/precos/${last.item_id}`} className="flex justify-between gap-3 py-2 hover:text-carbon">
+                <Link href={`/precos/${last.item_id}`} className="flex justify-between gap-3 py-2 hover:text-brand">
                   <span className="min-w-0 break-words"><strong>{last.item}</strong><span className="block text-sm text-ink-2">Último: {formatUnitPrice(last.unit_price)}/{last.base_unit} em {formatDate(last.date)}</span></span>
                   <span className="shrink-0 text-right">{formatEuro(cents)}<span className="block text-sm text-ink-2">sem IVA</span></span>
                 </Link>
@@ -122,7 +122,7 @@ export default async function Page({ params }: PageProps<"/fornecedores/[id]">) 
 function InvoiceLine({ i, today }: { i: InvoiceRow; today: string }) {
   return (
     <li>
-      <Link href={`/faturas/${i.id}`} className="flex justify-between gap-3 py-2 hover:text-carbon">
+      <Link href={`/faturas/${i.id}`} className="flex justify-between gap-3 py-2 hover:text-brand">
         <span className="min-w-0 break-words">
           <strong>{i.doc_type} {i.number?.replace(/^(FT|NC|FS|FR|ND) /, "") ?? "sem número"}</strong>
           <span className="block text-sm text-ink-2">{i.issue_date ? formatDate(i.issue_date) : "Sem data"}</span>

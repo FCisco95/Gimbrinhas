@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 
 /** Cada série tem cor, traço e forma próprios: lê-se sem depender da cor. */
 export const seriesPalette =
-  "[--s1:#2438a8] [--s2:#b4530a] [--s3:#0f7a55] [--s4:#a3246b] [--s5:#4c5775] dark:[--s1:#9fb0ff] dark:[--s2:#ffab5e] dark:[--s3:#5fd6a6] dark:[--s4:#ff8fc7] dark:[--s5:#c3cbe0]";
+  "[--s1:#1f5229] [--s2:#b4530a] [--s3:#2f62ad] [--s4:#8f2438] [--s5:#6d6552] dark:[--s1:#f0e2c6] dark:[--s2:#ffab5e] dark:[--s3:#9cc0ff] dark:[--s4:#ff9fb4] dark:[--s5:#8fd6a0]";
 const DASHES = ["", "8 4", "2 3", "10 3 2 3", "5 5"];
 const color = (i: number) => `var(--s${(i % 5) + 1})`;
 
@@ -75,7 +75,7 @@ export function PriceChart({ series, mode, unit, label }: { series: Series[]; mo
         </ResponsiveContainer>
       </div>
       <details className="mt-2">
-        <summary className="flex min-h-11 items-center font-semibold text-carbon">Ver em tabela</summary>
+        <summary className="flex min-h-11 items-center font-semibold text-brand">Ver em tabela</summary>
         <div className="max-w-full overflow-x-auto" tabIndex={0}>
           <table className="w-full text-sm">
             <caption className="sr-only">{label}</caption>
