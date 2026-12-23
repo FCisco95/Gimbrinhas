@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { confirmAction, createAction, deleteAction, saveAction } from "@/app/(app)/faturas/actions";
 import type { FormOptions } from "@/app/(app)/faturas/data";
 import { Button, Field, Input, Notice, Select, Sheet } from "@/components/ui";
+import { errorTone } from "@/lib/action";
 import { formatDate } from "@/domain/dates";
 import { formatEuro } from "@/domain/money";
 import { normalizeDocNumber } from "@/domain/text";
@@ -159,7 +160,7 @@ export function ReviewForm({ id, initial, options, duplicate = null }: { id?: st
       {input("notes", "Notas", { maxLength: 1000 })}
 
       <div className="sticky bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-10 space-y-2 rounded-lg border border-rule bg-paper p-3 shadow-lg lg:bottom-3">
-        {(messages.length > 0 || error) && <Notice tone="alert">{error || messages.join(" ")}</Notice>}
+        {(messages.length > 0 || error) && <Notice tone={errorTone(error)}>{error || messages.join(" ")}</Notice>}
         {blocked && <Notice tone="alert">Já está registada. Apaga esta ou corrige o número.</Notice>}
         <div className="flex flex-wrap gap-2">
           <Button className="min-h-12 flex-1 basis-full sm:basis-auto" disabled={pending || blocked} onClick={() => submit(true)}>

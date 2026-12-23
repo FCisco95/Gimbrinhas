@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { addPaymentAction, removePaymentAction } from "@/app/(app)/faturas/actions";
 import { Button, Field, Input, Notice, Select, Sheet } from "@/components/ui";
+import { errorTone } from "@/lib/action";
 import { formatDate } from "@/domain/dates";
 import type { PaymentInput } from "@/domain/invoice-input";
 import { formatEuro, parseEuroToCents } from "@/domain/money";
@@ -51,7 +52,7 @@ function PaymentForm({ invoiceId, outstandingCents, today }: { invoiceId: string
           {Object.entries(METHOD_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </Select>
       </Field>
-      {error && <Notice tone="alert" className="col-span-full">{error}</Notice>}
+      {error && <Notice tone={errorTone(error)} className="col-span-full">{error}</Notice>}
       <Button type="submit" className="col-span-full" disabled={pending}>{pending ? "Um momento…" : "Registar pagamento"}</Button>
     </form>
   );

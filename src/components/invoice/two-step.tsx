@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button, Notice } from "@/components/ui";
-import type { ActionResult } from "@/lib/action";
+import { errorTone, type ActionResult } from "@/lib/action";
 import { useAction } from "./use-action";
 
 /** Ação destrutiva com confirmação na própria página. */
@@ -20,7 +20,7 @@ export function TwoStep({ label, question, confirmLabel, action, className }: {
           <Button variant="secondary" disabled={pending} onClick={() => setAsking(false)}>Cancelar</Button>
         </div>
       ) : <Button variant="quiet" onClick={() => setAsking(true)}>{label}</Button>}
-      {error && <Notice tone="alert" className="mt-2">{error}</Notice>}
+      {error && <Notice tone={errorTone(error)} className="mt-2">{error}</Notice>}
     </div>
   );
 }

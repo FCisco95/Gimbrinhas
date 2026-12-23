@@ -2,7 +2,7 @@
 
 import { useState, useTransition, type ReactNode } from "react";
 import { Button, Notice } from "@/components/ui";
-import type { ActionResult } from "@/lib/action";
+import { errorTone, type ActionResult } from "@/lib/action";
 import { cn } from "@/lib/cn";
 
 /** Formulário de uma server action. Não limpa os campos quando há um erro. */
@@ -28,7 +28,7 @@ export function ActionForm({ action, children, submit = "Guardar", done = "Guard
       }}
     >
       {children}
-      {result && !result.ok && <Notice tone="alert">{result.error}</Notice>}
+      {result && !result.ok && <Notice tone={errorTone(result.error)}>{result.error}</Notice>}
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" variant={variant} disabled={pending}>{pending ? "A guardar…" : submit}</Button>
         {result?.ok && done && <span role="status" className="font-semibold text-ok">{done}</span>}
