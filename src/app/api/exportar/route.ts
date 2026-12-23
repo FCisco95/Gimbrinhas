@@ -21,7 +21,7 @@ export async function GET(request: Request) {
   return new Response(body, {
     headers: {
       "Content-Type": "application/zip",
-      "Content-Disposition": `attachment; filename="comanda_${q.data.de}_${q.data.ate}.zip"`,
+      "Content-Disposition": `attachment; filename="gimbrinhas_${q.data.de}_${q.data.ate}.zip"`,
       "Cache-Control": "private, no-store",
     },
   });

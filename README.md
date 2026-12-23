@@ -1,6 +1,6 @@
-# Comanda
+# Gimbrinhas
 
-Fotografa a fatura do fornecedor. A Comanda diz-te quanto gastas, o que deves e que preços subiram, artigo a artigo.
+Fotografa a fatura do fornecedor. A app diz-te quanto gastas, o que deves e que preços subiram, artigo a artigo.
 
 Feita para restaurantes portugueses. Em desenvolvimento: serve para experimentar, ainda não para gerir um negócio.
 

@@ -16,7 +16,7 @@ export default async function Page() {
   return (
     <Sheet className="space-y-4 p-6">
       <h1 className="title text-2xl">Criar conta</h1>
-      {open ? <AuthForm mode="up" /> : <p className="text-ink-2">O registo está fechado. Pede acesso a quem gere a Comanda.</p>}
+      {open ? <AuthForm mode="up" /> : <p className="text-ink-2">O registo está fechado. Pede acesso a quem gere a app.</p>}
       <p className="text-center"><Link href="/entrar" className="inline-flex min-h-11 items-center font-semibold text-carbon">Já tenho conta</Link></p>
     </Sheet>
   );

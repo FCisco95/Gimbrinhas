@@ -1,4 +1,4 @@
-# AGENTS.md: Comanda
+# AGENTS.md: Gimbrinhas
 
 App web para restaurantes portugueses: fatura entra por foto, ficheiro ou email; sai despesa, dívida e subidas de preço por artigo.
 Decisões e porquês em `docs/decisoes.md`; ordem do trabalho em `docs/roadmap.md`; estado em `docs/HANDOFF.md`.

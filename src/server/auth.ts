@@ -16,7 +16,7 @@ export async function signupOpen(db: Db) {
 
 const build = (db: Db) =>
   betterAuth({
-    appName: "Comanda",
+    appName: "Gimbrinhas",
     database: drizzleAdapter(db, { provider: "pg", schema }),
     emailAndPassword: { enabled: true, minPasswordLength: 10 },
     rateLimit: { enabled: true, storage: "database" },

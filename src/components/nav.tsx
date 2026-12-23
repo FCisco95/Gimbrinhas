@@ -25,7 +25,7 @@ export function Nav({ org, reviewCount }: { org: string; reviewCount: number }) 
   return (
     <>
       <nav aria-label="Principal" className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-rule bg-paper p-4 lg:flex">
-        <p className="title px-3 text-2xl text-carbon">Comanda</p>
+        <p className="title px-3 text-2xl text-carbon">Gimbrinhas</p>
         <p className="mb-5 truncate px-3 text-sm text-ink-2">{org}</p>
         <Link prefetch={false} href="/capturar" className="mb-5 flex min-h-12 items-center justify-center gap-2 rounded-md bg-carbon font-semibold text-carbon-ink hover:brightness-110"><Camera size={20} aria-hidden />Juntar fatura</Link>
         <ul className="space-y-0.5">
@@ -40,7 +40,7 @@ export function Nav({ org, reviewCount }: { org: string; reviewCount: number }) 
       </nav>
 
       <header className="flex items-center justify-between border-b border-rule bg-paper px-4 lg:hidden">
-        <p className="title py-3 text-xl text-carbon">Comanda</p>
+        <p className="title py-3 text-xl text-carbon">Gimbrinhas</p>
         <details className="group relative">
           <summary className="flex min-h-11 list-none items-center font-semibold text-ink-2">Mais</summary>
           <ul className="absolute right-0 z-30 mt-1 w-52 rounded-lg border border-rule bg-paper p-1 shadow-lg">
